@@ -2,8 +2,8 @@
 <html lang="ar" dir="rtl">
 
 <head>
-
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>تحليل الحركة - PhysioVision AI</title>
 
@@ -11,6 +11,7 @@
 <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js"></script>
 
 <style>
+*{box-sizing:border-box}
 
 body{
 margin:0;
@@ -20,98 +21,87 @@ color:white;
 text-align:center;
 }
 
-.container{
-padding:40px 20px;
-}
+.container{padding:25px 12px}
 
 .logo{
-width:120px;
+width:110px;
 border-radius:20px;
-margin-bottom:20px;
-}
-
-.camera{
-position:relative;
-width:700px;
-max-width:95%;
-height:350px;
-margin:30px auto;
-background:rgba(255,255,255,0.12);
-border:3px dashed white;
-border-radius:20px;
-display:flex;
-align-items:center;
-justify-content:center;
-overflow:hidden;
-}
-
-.camera video{
-width:100%;
-height:100%;
-object-fit:cover;
-z-index:1;
-}
-
-.camera canvas{
-position:absolute;
-top:0;
-left:0;
-width:100%;
-height:100%;
-z-index:2;
+margin-bottom:10px;
 }
 
 .results{
 background:rgba(255,255,255,.12);
 width:700px;
-max-width:95%;
+max-width:96%;
 margin:20px auto;
-padding:25px;
+padding:20px;
 border-radius:20px;
 text-align:right;
 }
 
 .results p{
-font-size:20px;
-line-height:2;
+font-size:17px;
+line-height:1.9;
+overflow-wrap:anywhere;
+}
+
+.camera{
+position:relative;
+width:700px;
+max-width:96%;
+aspect-ratio:4/3;
+margin:25px auto;
+background:#071629;
+border:3px dashed white;
+border-radius:20px;
+overflow:hidden;
+}
+
+.camera video,
+.camera canvas{
+position:absolute;
+inset:0;
+width:100%;
+height:100%;
+object-fit:contain;
+}
+
+.camera video{z-index:1}
+.camera canvas{
+z-index:2;
+pointer-events:none;
+}
+
+#cameraStatus{
+font-size:15px;
+color:#bce7ff;
+margin:12px;
 }
 
 button{
-padding:15px 35px;
-margin:10px;
+padding:14px 25px;
+margin:8px;
 border:none;
-border-radius:30px;
-font-size:18px;
+border-radius:25px;
+font-size:16px;
 cursor:pointer;
 }
 
-.start{
-background:#28a745;
-color:white;
-}
+.start{background:#28a745;color:white}
+.stop{background:#dc3545;color:white}
+.cameraBtn{background:#ffc107;color:black}
+.save{background:white;color:#1b6ca8}
+.back{background:#dce8f4;color:#0b1f3a}
 
-.stop{
-background:#dc3545;
-color:white;
-}
-
-.cameraBtn{
-background:#ffc107;
-color:black;
-}
-
-.save{
-background:white;
-color:#1b6ca8;
+button:disabled{
+opacity:.5;
+cursor:not-allowed;
 }
 
 </style>
-
 </head>
 
-
 <body>
-
 
 <div class="container">
 
@@ -119,663 +109,933 @@ color:#1b6ca8;
 
 <h1>📹 تحليل الحركة</h1>
 
-<p>
-PhysioVision AI – M² Edition
-</p>
+<p>PhysioVision AI – M² Edition</p>
+
 <div class="results">
 
 <h2>بيانات التقييم</h2>
 
-<p>الحالة: <span id="caseType">--</span></p>
-
+<p>اسم المريض: <span id="patientName">--</span></p>
+<p>التخصص: <span id="caseType">--</span></p>
 <p>التشخيص: <span id="diagnosis">--</span></p>
-
 <p>المفصل: <span id="joint">--</span></p>
+<p>درجة الألم: <span id="pain">--</span></p>
+<p>قوة العضلات: <span id="muscleStrength">--</span></p>
+<p>تقييم التوازن: <span id="balance">--</span></p>
 
 </div>
-
 
 <div class="results">
 
 <h2>اختبار المفصل</h2>
+<p id="movementTest">بانتظار بيانات التقييم...</p>
 
-<p id="movementTest">
-بانتظار اختيار المفصل...
-</p>
-
-</div>
-
-
-<div class="results">
-
-<h2>اختيار الحركة</h2>
-
-<p id="movementOptions">
-بانتظار تحديد المفصل...
-</p>
+<h3>الحركات المطلوبة</h3>
+<p id="movementOptions">--</p>
 
 </div>
-
 
 <div class="camera">
 
-<video id="video" autoplay playsinline></video>
-
+<video id="video" autoplay playsinline muted></video>
 <canvas id="canvas"></canvas>
 
 </div>
 
+<p id="cameraStatus">الكاميرا متوقفة</p>
 
-<button class="start" onclick="startCamera()">
-بدء التحليل
+<button class="start" id="startBtn" onclick="startCamera()">
+▶ بدء التحليل
 </button>
-
 
 <button class="stop" onclick="stopCamera()">
-إيقاف التحليل
+⏹ إيقاف التحليل
 </button>
-
 
 <button class="cameraBtn" onclick="switchCamera()">
 🔄 تبديل الكاميرا
 </button>
 
-
 <div class="results">
 
-<h2>نتائج التحليل</h2>
+<h2>📊 نتائج تحليل الحركة</h2>
 
+<p>📐 مدى الحركة ROM:
+<strong id="rom">--</strong>
+</p>
 
-<p>📐 مدى الحركة (ROM): <span id="rom">--</span></p>
+<p>🔁 عدد التكرارات:
+<strong id="reps">0</strong>
+</p>
 
-<p>🔁 عدد التكرارات: <span id="reps">--</span></p>
+<p>📊 أقصى زاوية:
+<strong id="maxAngle">--</strong>
+</p>
 
-<p>✅ جودة الأداء: <span id="quality">--</span></p>
+<p>📊 أقل زاوية:
+<strong id="minAngle">--</strong>
+</p>
 
-<p>🤖 ملاحظات الذكاء الاصطناعي: <span id="notes">--</span></p>
+<p>⚖️ تمايل الجذع:
+<strong id="sway">--</strong>
+</p>
 
+<p>✅ جودة الأداء:
+<strong id="quality">بانتظار التحليل</strong>
+</p>
+
+<p>🤖 ملاحظات الذكاء الاصطناعي:
+<strong id="notes">بانتظار التحليل</strong>
+</p>
 
 </div>
 
-
 <button class="save" onclick="saveResults()">
-حفظ النتائج
+💾 حفظ النتائج
+</button>
+
+<button class="back" onclick="goBack()">
+↩ رجوع
 </button>
 
 </div>
+
 <script>
 
-let video = document.getElementById("video");
-let canvas = document.getElementById("canvas");
+// =================================
+// 1. قراءة بيانات التقييم بأمان
+// =================================
+
+function readStorage(key){
+try{
+return JSON.parse(localStorage.getItem(key)) || {};
+}catch(error){
+return {};
+}
+}
+
+let patientData = readStorage("patientData");
+let evaluationData = readStorage("evaluationData");
+
+let resultData = {};
+
+const $ = id => document.getElementById(id);
+
+const selectedJoint = evaluationData.joint || "";
+
+const diagnosis = evaluationData.diagnosis || "";
+
+const isBalanceCase =
+selectedJoint === "عام" ||
+diagnosis === "Balance Impairment" ||
+diagnosis === "PPPD" ||
+diagnosis === "اضطرابات دهليزية أخرى";
+
+
+// =================================
+// 2. عرض بيانات المريض
+// =================================
+
+$("patientName").textContent =
+evaluationData.patientName || patientData.name || "--";
+
+$("caseType").textContent =
+evaluationData.category || "--";
+
+$("diagnosis").textContent =
+diagnosis || "--";
+
+$("joint").textContent =
+selectedJoint || "--";
+
+$("pain").textContent =
+evaluationData.pain || "--";
+
+$("muscleStrength").textContent =
+evaluationData.muscleStrength || "--";
+
+$("balance").textContent =
+evaluationData.balance || "--";
+
+
+// =================================
+// 3. تحديد اختبار المفصل
+// =================================
+
+const movementMap = {
+
+"الكتف":{
+test:"اختبار الكتف: الثني والبسط والتبعيد والدوران",
+options:"Flexion - Extension - Abduction - Internal/External Rotation"
+},
+
+"الكوع":{
+test:"اختبار الكوع: الثني والبسط",
+options:"Flexion - Extension"
+},
+
+"الرسغ":{
+test:"اختبار الرسغ: الثني والبسط",
+options:"Flexion - Extension"
+},
+
+"الورك":{
+test:"اختبار الورك: الثني والبسط والتبعيد",
+options:"Flexion - Extension - Abduction"
+},
+
+"الركبة":{
+test:"اختبار الركبة: الثني والبسط",
+options:"Flexion - Extension"
+},
+
+"الكاحل":{
+test:"اختبار الكاحل: الثني الظهري والأخمصي",
+options:"Dorsiflexion - Plantarflexion"
+},
+
+"عام":{
+test:"اختبارات التوازن وتتبع وضعية الجسم",
+options:"Postural Stability - Body Sway - Movement Symmetry"
+}
+
+};
+
+if(movementMap[selectedJoint]){
+$("movementTest").textContent =
+movementMap[selectedJoint].test;
+
+$("movementOptions").textContent =
+movementMap[selectedJoint].options;
+}else if(isBalanceCase){
+$("movementTest").textContent =
+"اختبارات التوازن والتحكم الوضعي";
+
+$("movementOptions").textContent =
+"Body Sway - Postural Control - Stability";
+}else{
+$("movementTest").textContent =
+"لم يتم تحديد المفصل";
+
+$("movementOptions").textContent =
+"يرجى مراجعة التقييم الشامل";
+}
+
+
+// =================================
+// 4. إعداد الكاميرا
+// =================================
+
+let video = $("video");
+let canvas = $("canvas");
 let ctx = canvas.getContext("2d");
-  
+
 let stream = null;
 let frontCamera = true;
-let timer = null;
-  let maxROM = 0;
-let minROM = 180;
+let running = false;
+let processing = false;
+let animationFrame = null;
+
+let maxROM = -Infinity;
+let minROM = Infinity;
+
 let repetition = 0;
 let movingDown = false;
-let normalROM = {
+let validFrames = 0;
 
-"الكوع":150,
-"الركبة":135,
-"الكتف":180,
-"الورك":120,
-"الرسغ":80,
-"الكاحل":50
-
-};  
-let evaluationData = JSON.parse(localStorage.getItem("evaluationData"));
+let maxSway = -Infinity;
+let minSway = Infinity;
 
 
-if(evaluationData){
+// =================================
+// 5. حدود الحركة المرجعية
+// =================================
 
-document.getElementById("caseType").innerHTML = evaluationData.category;
+const normalROM = {
+"الكوع":140,
+"الركبة":130,
+"الكتف":160,
+"الورك":110,
+"الرسغ":70,
+"الكاحل":40
+};
 
-document.getElementById("diagnosis").innerHTML = evaluationData.diagnosis;
+const repetitionLimits = {
+"الكوع":[60,140],
+"الركبة":[70,160],
+"الكتف":[60,150],
+"الورك":[60,130],
+"الرسغ":[30,80],
+"الكاحل":[20,60]
+};
 
-document.getElementById("joint").innerHTML = evaluationData.joint;
+
+// =================================
+// 6. حساب الزاوية
+// =================================
+
+function calculateAngle(a,b,c){
+
+const radians =
+Math.atan2(c.y-b.y,c.x-b.x) -
+Math.atan2(a.y-b.y,a.x-b.x);
+
+let angle = Math.abs(radians*180/Math.PI);
+
+if(angle>180) angle=360-angle;
+
+return angle;
+}
+
+
+// =================================
+// 7. التحقق من وضوح النقاط
+// =================================
+
+function pointVisible(point){
+
+return point &&
+(point.visibility === undefined ||
+point.visibility > 0.6);
+
+}
+
+function validPoints(points){
+
+return points.every(pointVisible);
+}
+
+
+// =================================
+// 8. اختيار الجانب الأكثر وضوحاً
+// =================================
+
+function getSide(landmarks){
+
+const left = [
+11,13,15,19,23,25,27,31
+];
+
+const right = [
+12,14,16,20,24,26,28,32
+];
+
+const score = indices =>
+indices.reduce((sum,index)=>
+sum+(landmarks[index]?.visibility || 0),0);
+
+return score(left)>=score(right)
+? "left":"right";
 
 }
 
 
+// =================================
+// 9. حساب زاوية المفصل الصحيح
+// =================================
 
-let testText = "";
+function getJointAngle(landmarks,joint){
 
-if(evaluationData){
+const side = getSide(landmarks);
 
-let joint = evaluationData.joint;
+const ids = side==="left"
+? {
+shoulder:11, elbow:13, wrist:15,
+index:19, hip:23, knee:25,
+ankle:27, foot:31
+}
+: {
+shoulder:12, elbow:14, wrist:16,
+index:20, hip:24, knee:26,
+ankle:28, foot:32
+};
 
+let a,b,c;
 
-if(joint === "الكتف"){
+switch(joint){
 
-testText = "اختبار الكتف: الثني - البسط - التبعيد - الدوران";
+case "الكتف":
+a=landmarks[ids.hip];
+b=landmarks[ids.shoulder];
+c=landmarks[ids.elbow];
+break;
 
+case "الكوع":
+a=landmarks[ids.shoulder];
+b=landmarks[ids.elbow];
+c=landmarks[ids.wrist];
+break;
+
+case "الرسغ":
+a=landmarks[ids.elbow];
+b=landmarks[ids.wrist];
+c=landmarks[ids.index];
+break;
+
+case "الورك":
+a=landmarks[side==="left"?12:11];
+b=landmarks[ids.hip];
+c=landmarks[ids.knee];
+break;
+
+case "الركبة":
+a=landmarks[ids.hip];
+b=landmarks[ids.knee];
+c=landmarks[ids.ankle];
+break;
+
+case "الكاحل":
+a=landmarks[ids.knee];
+b=landmarks[ids.ankle];
+c=landmarks[ids.foot];
+break;
+
+default:
+return null;
 }
 
-else if(joint === "الكوع"){
+if(!validPoints([a,b,c])) return null;
 
-testText = "اختبار الكوع: الثني والبسط";
-
-}
-
-else if(joint === "الرسغ"){
-
-testText = "اختبار الرسغ: الثني والبسط";
-
-}
-
-else if(joint === "الورك"){
-
-testText = "اختبار الورك: الثني - البسط - التبعيد";
-
-}
-
-else if(joint === "الركبة"){
-
-testText = "اختبار الركبة: ثني ومد الركبة";
-
-}
-
-else if(joint === "الكاحل"){
-
-testText = "اختبار الكاحل: الثني الظهري والثني الأخمصي";
-
-}
-
-
-document.getElementById("movementTest").innerHTML = testText;
-
-}
-  let movementOptions = "";
-
-if(evaluationData){
-
-let joint = evaluationData.joint;
-
-
-if(joint === "الكتف"){
-
-movementOptions =
-"الثني (Flexion) - البسط (Extension) - التبعيد (Abduction) - الدوران الخارجي - الدوران الداخلي";
-
-}
-
-else if(joint === "الكوع"){
-
-movementOptions =
-"الثني (Flexion) - البسط (Extension)";
-
-}
-
-else if(joint === "الرسغ"){
-
-movementOptions =
-"الثني (Flexion) - البسط (Extension)";
-
-}
-
-else if(joint === "الورك"){
-
-movementOptions =
-"الثني (Flexion) - البسط (Extension) - التبعيد (Abduction)";
-
-}
-
-else if(joint === "الركبة"){
-
-movementOptions =
-"الثني (Flexion) - البسط (Extension)";
-
-}
-
-else if(joint === "الكاحل"){
-
-movementOptions =
-"الثني الظهري (Dorsiflexion) - الثني الأخمصي (Plantarflexion)";
-
+return calculateAngle(a,b,c);
 }
 
 
-document.getElementById("movementOptions").innerHTML = movementOptions;
+// =================================
+// 10. قراءة تمايل الجذع للتوازن
+// =================================
+
+function getBodySway(landmarks){
+
+const leftShoulder=landmarks[11];
+const rightShoulder=landmarks[12];
+
+const leftHip=landmarks[23];
+const rightHip=landmarks[24];
+
+if(!validPoints([
+leftShoulder,rightShoulder,leftHip,rightHip
+])) return null;
+
+const shoulderX =
+(leftShoulder.x+rightShoulder.x)/2;
+
+const shoulderY =
+(leftShoulder.y+rightShoulder.y)/2;
+
+const hipX =
+(leftHip.x+rightHip.x)/2;
+
+const hipY =
+(leftHip.y+rightHip.y)/2;
+
+const dx=shoulderX-hipX;
+const dy=shoulderY-hipY;
+
+return Math.abs(
+Math.atan2(dx,Math.abs(dy))*180/Math.PI
+);
 
 }
 
+
+// =================================
+// 11. حساب التكرارات
+// =================================
+
+function countRepetitions(angle){
+
+const limits = repetitionLimits[selectedJoint];
+
+if(!limits) return;
+
+const min = limits[0];
+const max = limits[1];
+
+if(angle < min){
+movingDown=true;
+}
+
+if(angle > max && movingDown){
+repetition++;
+movingDown=false;
+}
+
+$("reps").textContent=repetition;
+
+}
+
+
+// =================================
+// 12. تحليل النتائج
+// =================================
+
+function updateResults(angle){
+
+if(angle===null || !Number.isFinite(angle)) return;
+
+validFrames++;
+
+maxROM=Math.max(maxROM,angle);
+minROM=Math.min(minROM,angle);
+
+const range=maxROM-minROM;
+
+$("maxAngle").textContent=
+maxROM.toFixed(1)+"°";
+
+$("minAngle").textContent=
+minROM.toFixed(1)+"°";
+
+$("rom").textContent=
+range.toFixed(1)+"°";
+
+countRepetitions(angle);
+
+const normal=normalROM[selectedJoint];
+
+let quality="";
+
+if(!normal){
+quality="تحتاج إلى تقييم إضافي";
+}else if(range>=normal*0.9){
+quality="جيد ضمن النطاق المرجعي";
+}else if(range>=normal*0.6){
+quality="مدى حركة محدود نسبياً";
+}else{
+quality="محدودية واضحة في الحركة";
+}
+
+$("quality").textContent=quality;
+
+$("notes").textContent=
+"تم رصد الحركة. المدى المرصود "+
+range.toFixed(1)+" درجة. "+
+"عدد التكرارات "+repetition+
+". يلزم تأكيد القياس سريرياً.";
+
+// حفظ أحدث قراءة
+
+resultData.currentAngle=angle;
+resultData.rom=Number(range.toFixed(1));
+resultData.maxAngle=Number(maxROM.toFixed(1));
+resultData.minAngle=Number(minROM.toFixed(1));
+resultData.reps=repetition;
+resultData.quality=quality;
+
+}
+
+
+// =================================
+// 13. تجهيز MediaPipe
+// =================================
 
 const pose = new Pose({
 
 locateFile:(file)=>{
-
-return `https://cdn.jsdelivr.net/npm/@mediapipe/pose/${file}`;
-
+return "https://cdn.jsdelivr.net/npm/@mediapipe/pose/"+file;
 }
 
 });
-
 
 pose.setOptions({
 
 modelComplexity:1,
 smoothLandmarks:true,
-minDetectionConfidence:0.5,
-minTrackingConfidence:0.5
+enableSegmentation:false,
+minDetectionConfidence:0.65,
+minTrackingConfidence:0.65
 
 });
-  function calculateAngle(a,b,c){
 
-let radians = 
-Math.atan2(c.y-b.y,c.x-b.x) -
-Math.atan2(a.y-b.y,a.x-b.x);
 
-let angle = Math.abs(radians * 180 / Math.PI);
+// =================================
+// 14. استقبال نتائج الكاميرا
+// =================================
 
-if(angle > 180){
-angle = 360 - angle;
-}
-
-return Math.round(angle);
-
-}
-  pose.onResults((results)=>{
-
+pose.onResults(results=>{
 
 ctx.clearRect(0,0,canvas.width,canvas.height);
 
-
-if(results.poseLandmarks){
-let landmarks = results.poseLandmarks;
-
-
-// زاوية الكتف
-let shoulderAngle = calculateAngle(
-landmarks[11],
-landmarks[12],
-landmarks[14]
-);
-
-
-// زاوية الكوع
-let elbowAngle = calculateAngle(
-landmarks[12],
-landmarks[14],
-landmarks[16]
-);
-
-
-// زاوية الرسغ (تقريبية من نقاط اليد)
-let wristAngle = calculateAngle(
-landmarks[14],
-landmarks[16],
-landmarks[20]
-);
-
-
-// زاوية الورك
-let hipAngle = calculateAngle(
-landmarks[11],
-landmarks[23],
-landmarks[25]
-);
-
-
-// زاوية الركبة
-let kneeAngle = calculateAngle(
-landmarks[24],
-landmarks[26],
-landmarks[28]
-);
-
-
-// زاوية الكاحل
-let ankleAngle = calculateAngle(
-landmarks[26],
-landmarks[28],
-landmarks[32]
-);
-
-
-let selectedJoint = evaluationData.joint;
-
-if(selectedJoint === "الكتف"){
-
-document.getElementById("rom").innerHTML =
-"زاوية الكتف: " + shoulderAngle + "°";
-
+if(!results.poseLandmarks){
+$("cameraStatus").textContent=
+"لم يتم اكتشاف الجسم. ابتعد قليلاً عن الكاميرا وأظهر جسمك بالكامل.";
+return;
 }
 
-else if(selectedJoint === "الكوع"){
+const landmarks=results.poseLandmarks;
 
-document.getElementById("rom").innerHTML =
-"زاوية الكوع: " + elbowAngle + "°";
-
-}
-
-else if(selectedJoint === "الرسغ"){
-
-document.getElementById("rom").innerHTML =
-"زاوية الرسغ: " + wristAngle + "°";
-
-}
-
-else if(selectedJoint === "الورك"){
-
-document.getElementById("rom").innerHTML =
-"زاوية الورك: " + hipAngle + "°";
-
-}
-
-else if(selectedJoint === "الركبة"){
-
-document.getElementById("rom").innerHTML =
-"زاوية الركبة: " + kneeAngle + "°";
-
-}
-
-else if(selectedJoint === "الكاحل"){
-
-document.getElementById("rom").innerHTML =
-"زاوية الكاحل: " + ankleAngle + "°";
-
-}
-let currentAngle = 0;
-
-if(selectedJoint === "الكتف"){
-currentAngle = shoulderAngle;
-}
-
-else if(selectedJoint === "الكوع"){
-currentAngle = elbowAngle;
-}
-
-else if(selectedJoint === "الرسغ"){
-currentAngle = wristAngle;
-}
-
-else if(selectedJoint === "الورك"){
-currentAngle = hipAngle;
-}
-
-else if(selectedJoint === "الركبة"){
-currentAngle = kneeAngle;
-}
-
-else if(selectedJoint === "الكاحل"){
-currentAngle = ankleAngle;
-}
-
-
-if(currentAngle > maxROM){
-maxROM = currentAngle;
-}
-
-if(currentAngle < minROM){
-minROM = currentAngle;
-}
-
-
-document.getElementById("rom").innerHTML =
-"مدى الحركة: " + (maxROM - minROM) + "°";
- let normal = normalROM[selectedJoint];
-
-let performance = "";
-
-if((maxROM - minROM) >= normal * 0.9){
-
-performance = "ممتاز";
-
-}
-
-else if((maxROM - minROM) >= normal * 0.6){
-
-performance = "جيد";
-
-}
-
-else{
-
-performance = "ضعيف";
-
-}
-
-
-document.getElementById("quality").innerHTML =
-performance;
-
-// حساب التكرارات حسب المفصل
-
-let minAngle = 0;
-let maxAngle = 0;
-
-
-if(selectedJoint === "الكوع"){
-
-minAngle = 60;
-maxAngle = 140;
-
-}
-
-else if(selectedJoint === "الركبة"){
-
-minAngle = 70;
-maxAngle = 160;
-
-}
-
-else if(selectedJoint === "الكتف"){
-
-minAngle = 60;
-maxAngle = 150;
-
-}
-
-else if(selectedJoint === "الورك"){
-
-minAngle = 60;
-maxAngle = 130;
-
-}
-
-else if(selectedJoint === "الرسغ"){
-
-minAngle = 40;
-maxAngle = 80;
-
-}
-
-else if(selectedJoint === "الكاحل"){
-
-minAngle = 30;
-maxAngle = 60;
-
-}
-
-// ملاحظات الذكاء الاصطناعي
-
-let aiNote = "";
-
-if(performance === "ممتاز"){
-
-aiNote = "✅ الحركة ممتازة والمدى الحركي قريب من الطبيعي";
-
-}
-
-else if(performance === "جيد"){
-
-aiNote = "⚠️ الحركة جيدة لكن يوجد نقص بسيط في المدى الحركي";
-
-}
-
-else if(performance === "ضعيف"){
-
-aiNote = "❌ يوجد محدودية في الحركة ويحتاج إلى برنامج تأهيلي";
-
-}
-
-
-if(currentAngle < 60){
-
-aiNote += " | ⚠️ زاوية الحركة منخفضة";
-
-}
-
-
-if(repetition > 0){
-
-aiNote += " | 🔁 تم تسجيل " + repetition + " تكرار";
-
-}
-
-
-document.getElementById("notes").innerHTML =
-"🤖 " + aiNote;
-
-if(currentAngle < minAngle){
-
-movingDown = true;
-
-}
-
-
-if(currentAngle > maxAngle && movingDown === true){
-
-repetition++;
-
-movingDown = false;
-
-}
-
-
-document.getElementById("reps").innerHTML =
-"عدد التكرارات: " + repetition;
-
+// رسم الهيكل العظمي
 
 drawConnectors(
 ctx,
-results.poseLandmarks,
+landmarks,
 POSE_CONNECTIONS,
 {
-color:"#00FF00",
-lineWidth:4
+color:"#00FF88",
+lineWidth:5
 }
 );
-
 
 drawLandmarks(
 ctx,
-results.poseLandmarks,
+landmarks,
 {
-color:"#FF0000",
-lineWidth:2
+color:"#FF3333",
+lineWidth:3,
+radius:4
 }
 );
 
+$("cameraStatus").textContent=
+"🟢 تم اكتشاف الجسم وتتبع الحركة بنجاح";
+
+if(isBalanceCase){
+
+const sway=getBodySway(landmarks);
+
+if(sway!==null){
+
+maxSway=Math.max(maxSway,sway);
+minSway=Math.min(minSway,sway);
+
+const range=maxSway-minSway;
+
+$("sway").textContent=
+range.toFixed(1)+"°";
+
+resultData.swayRange=
+Number(range.toFixed(1));
+
+resultData.balanceTracking=
+"تم رصد تمايل الجذع";
 
 }
 
+return;
+
+}
+
+const angle=getJointAngle(landmarks,selectedJoint);
+
+if(angle===null){
+
+$("cameraStatus").textContent=
+"الجسم ظاهر، لكن نقاط المفصل غير واضحة. غيّر وضعية الوقوف.";
+
+return;
+}
+
+updateResults(angle);
 
 });
 
 
+// =================================
+// 15. تشغيل حلقة الكاميرا
+// =================================
 
-function startCamera(){
+async function processFrame(){
+
+if(!running || processing) return;
+
+if(video.readyState>=2){
+
+processing=true;
+
+try{
+
+await pose.send({image:video});
+
+}catch(error){
+
+console.error("Pose error:",error);
+
+$("cameraStatus").textContent=
+"حدث خطأ أثناء تحليل الحركة";
+
+}finally{
+
+processing=false;
+
+}
+
+}
+
+if(running){
+
+animationFrame=requestAnimationFrame(processFrame);
+
+}
+
+}
 
 
-navigator.mediaDevices.getUserMedia({
+// =================================
+// 16. بدء الكاميرا
+// =================================
+
+async function startCamera(){
+
+if(running) return;
+
+if(!navigator.mediaDevices ||
+!navigator.mediaDevices.getUserMedia){
+
+alert("الكاميرا تحتاج إلى اتصال آمن HTTPS أو localhost.");
+return;
+
+}
+
+$("cameraStatus").textContent=
+"جاري تشغيل الكاميرا...";
+
+try{
+
+if(!window.Pose ||
+!window.drawConnectors ||
+!window.drawLandmarks){
+
+throw new Error("MediaPipe لم يتم تحميله");
+
+}
+
+stream=await navigator.mediaDevices.getUserMedia({
+
+audio:false,
 
 video:{
-facingMode: frontCamera ? "user" : "environment"
+facingMode:frontCamera?"user":"environment",
+width:{ideal:1280},
+height:{ideal:720}
 }
 
-})
+});
 
+video.srcObject=stream;
 
-.then((mediaStream)=>{
+await video.play();
 
+await new Promise(resolve=>{
 
-stream = mediaStream;
-
-video.srcObject = stream;
-
-
-video.onloadedmetadata = ()=>{
-
-
-canvas.width = video.videoWidth;
-
-canvas.height = video.videoHeight;
-
-
-timer = setInterval(()=>{
-
-
-pose.send({
-
-image:video
+if(video.videoWidth>0){
+resolve();
+}else{
+video.onloadedmetadata=resolve;
+}
 
 });
 
+canvas.width=video.videoWidth;
+canvas.height=video.videoHeight;
 
-},100);
+running=true;
 
+$("cameraStatus").textContent=
+"🟢 الكاميرا تعمل. ضع جسمك بالكامل داخل الإطار.";
 
+$("startBtn").disabled=true;
 
-};
+processFrame();
 
+}catch(error){
 
-})
+console.error(error);
 
+stopCamera();
 
-.catch(()=>{
+$("cameraStatus").textContent=
+"تعذر تشغيل الكاميرا: "+error.message;
 
-alert("تعذر تشغيل الكاميرا");
+alert("تعذر تشغيل الكاميرا. تأكد من السماح باستخدام الكاميرا وفتح الموقع عبر HTTPS.");
 
-});
-
+}
 
 }
 
 
+// =================================
+// 17. إيقاف الكاميرا
+// =================================
+
+function stopCamera(){
+
+running=false;
+
+if(animationFrame){
+cancelAnimationFrame(animationFrame);
+animationFrame=null;
+}
+
+if(stream){
+
+stream.getTracks().forEach(track=>track.stop());
+stream=null;
+
+}
+
+video.pause();
+video.srcObject=null;
+
+ctx.clearRect(0,0,canvas.width,canvas.height);
+
+$("startBtn").disabled=false;
+
+$("cameraStatus").textContent=
+"الكاميرا متوقفة";
+
+}
+
+
+// =================================
+// 18. تبديل الكاميرا
+// =================================
+
+async function switchCamera(){
+
+const wasRunning=running;
+
+stopCamera();
+
+frontCamera=!frontCamera;
+
+if(wasRunning){
+await startCamera();
+}else{
+$("cameraStatus").textContent=
+frontCamera?"الكاميرا الأمامية محددة":"الكاميرا الخلفية محددة";
+}
+
+}
+
+
+// =================================
+// 19. حفظ النتائج والتحقق منها
+// =================================
 
 function saveResults(){
 
-alert("تم الضغط على حفظ النتائج");
+if(!evaluationData ||
+Object.keys(evaluationData).length===0){
 
-let patientData =
-JSON.parse(localStorage.getItem("patientData")) || {};
+alert("لا توجد بيانات تقييم محفوظة.");
+return;
 
-let evaluationData =
-JSON.parse(localStorage.getItem("evaluationData")) || {};
+}
 
-let resultData = {
+if(validFrames===0){
 
-...patientData,
+alert("لم يتم تسجيل أي حركة بعد. شغّل الكاميرا وأجرِ الاختبار أولاً.");
+return;
 
-...evaluationData,
+}
 
-rom: maxROM - minROM,
+if(!isBalanceCase &&
+(!Number.isFinite(maxROM) ||
+!Number.isFinite(minROM))){
 
-reps: repetition,
+alert("لم يتم حساب مدى الحركة بصورة صحيحة.");
+return;
 
-quality: document.getElementById("quality").innerText,
+}
 
-notes: document.getElementById("notes").innerText
+const latestPatient=readStorage("patientData");
+
+const latestEvaluation=readStorage("evaluationData");
+
+const previousResults=readStorage("resultData");
+
+const finalData={
+
+...latestPatient,
+...latestEvaluation,
+...previousResults,
+
+patientName:
+latestEvaluation.patientName ||
+latestPatient.name || "",
+
+rom:isBalanceCase
+? null
+:Number((maxROM-minROM).toFixed(1)),
+
+maxAngle:isBalanceCase?null:maxROM,
+minAngle:isBalanceCase?null:minROM,
+
+reps:isBalanceCase?null:repetition,
+
+quality:$("quality").textContent,
+
+notes:$("notes").textContent,
+
+balanceTracking:isBalanceCase,
+
+swayRange:isBalanceCase && Number.isFinite(maxSway)
+? Number((maxSway-minSway).toFixed(1))
+: null,
+
+analysisFrames:validFrames,
+
+analysisDate:new Date().toISOString()
 
 };
 
+// الاحتفاظ ببيانات الوحدات الخاصة بالتقييم
+
+finalData.balanceAssessment=
+latestEvaluation.balanceAssessment || {};
+
+finalData.pppdAssessment=
+latestEvaluation.pppdAssessment || {};
+
+try{
 
 localStorage.setItem(
 "resultData",
-JSON.stringify(resultData)
+JSON.stringify(finalData)
 );
 
+stopCamera();
 
 window.location.href="rehab.html";
 
+}catch(error){
+
+alert("تعذر حفظ النتائج. مساحة التخزين قد تكون ممتلئة.");
+
+console.error(error);
+
 }
+
+}
+
+
+// =================================
+// 20. الرجوع
+// =================================
+
+function goBack(){
+
+stopCamera();
+
+if(document.referrer &&
+document.referrer.includes(location.host)){
+
+history.back();
+
+}else{
+
+window.location.href="dashboard.html";
+
+}
+
+}
+
+
+// إيقاف الكاميرا عند مغادرة الصفحة
+
+window.addEventListener("pagehide",stopCamera);
 
 </script>
 
 </body>
-
 </html>
