@@ -3,6 +3,7 @@
 
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>التقييم الشامل - PhysioVision AI</title>
 
 <style>
@@ -34,10 +35,12 @@ border-radius:20px;
 
 input, textarea, select{
 width:90%;
+box-sizing:border-box;
 padding:12px;
 margin:10px;
 border:none;
 border-radius:10px;
+font-size:15px;
 }
 
 textarea{
@@ -52,10 +55,42 @@ border:none;
 border-radius:25px;
 font-size:18px;
 margin:10px;
+cursor:pointer;
+}
+
+.section{
+background:rgba(0,0,0,0.17);
+padding:18px;
+margin:20px 0;
+border-radius:15px;
+}
+
+.section h3{
+color:#bce7ff;
+}
+
+.section p{
+font-size:14px;
+color:#e5f4ff;
+}
+
+.hidden{
+display:none;
+}
+
+label{
+display:block;
+margin-top:12px;
+font-weight:bold;
+}
+
+.note{
+font-size:13px;
+color:#d7edff;
+line-height:1.8;
 }
 
 </style>
-
 </head>
 
 <body>
@@ -66,102 +101,286 @@ margin:10px;
 
 <h1>📋 التقييم الشامل للحالة</h1>
 
-<p>
-PhysioVision AI – M² Edition
-</p>
-
+<p>PhysioVision AI – M² Edition</p>
 
 <div class="box">
 
 <h2>بيانات التقييم</h2>
 
-<input placeholder="اسم المريض">
+<input id="patientName" placeholder="اسم المريض">
 
-<select>
-<option>الفئة العمرية</option>
+<select id="ageGroup">
+<option value="">الفئة العمرية</option>
 <option>أطفال</option>
 <option>بالغون</option>
 <option>كبار السن</option>
 </select>
 
+<label>اختبار التخصص</label>
 
-<select>
-<option>اختيار التخصص</option>
+<select id="category" onchange="updateAssessmentModules()">
+
+<option value="">اختيار التخصص</option>
+
 <option>إصابات عظام</option>
 <option>الأمراض العصبية</option>
 <option>الإصابات الرياضية</option>
 <option>ما بعد العمليات</option>
 <option>تأهيل الأطفال</option>
 <option>تأهيل كبار السن</option>
+
+<option value="General Balance Assessment">
+تقييم التوازن العام - General Balance
+</option>
+
+<option value="Vestibular Rehabilitation">
+التأهيل الدهليزي - Vestibular Rehabilitation
+</option>
+
 </select>
 
 
-<select>
-<option>التشخيص</option>
+<label>التشخيص</label>
+
+<select id="diagnosis" onchange="updateAssessmentModules()">
+
+<option value="">اختيار التشخيص</option>
+
 <option>خشونة الركبة</option>
 <option>إصابة أربطة</option>
 <option>آلام أسفل الظهر</option>
 <option>باركنسون</option>
 <option>السكتة الدماغية</option>
 <option>ما بعد الكسور</option>
+
+<option value="Balance Impairment">
+اضطراب التوازن - Balance Impairment
+</option>
+
+<option value="PPPD">
+الدوار الإدراكي الوضعي المستمر - PPPD
+</option>
+
+<option>اضطرابات دهليزية أخرى</option>
+
 </select>
 
 
 <h3>تقييم الألم</h3>
 
 <select id="pain">
+
 <option value="">درجة الألم (0 - 10)</option>
-<option>0 - لا يوجد ألم</option>
-<option>1</option>
-<option>2</option>
-<option>3 - ألم خفيف</option>
-<option>4</option>
-<option>5</option>
-<option>6 - ألم متوسط</option>
-<option>7</option>
-<option>8</option>
-<option>9</option>
-<option>10 - ألم شديد</option>
+<option value="0">0 - لا يوجد ألم</option>
+<option value="1">1</option>
+<option value="2">2</option>
+<option value="3">3 - ألم خفيف</option>
+<option value="4">4</option>
+<option value="5">5</option>
+<option value="6">6 - ألم متوسط</option>
+<option value="7">7</option>
+<option value="8">8</option>
+<option value="9">9</option>
+<option value="10">10 - ألم شديد</option>
+
 </select>
 
 
 <h3>مدى الحركة ROM</h3>
 
 <select id="joint">
-<option>اختيار المفصل</option>
+
+<option value="">اختيار المفصل</option>
+<option>عام</option>
 <option>الكتف</option>
 <option>الكوع</option>
 <option>الرسغ</option>
 <option>الورك</option>
 <option>الركبة</option>
 <option>الكاحل</option>
+
 </select>
 
 
 <h3>قوة العضلات MMT</h3>
 
 <select id="muscleStrength">
-<option>درجة القوة 0 - 5</option>
-<option>0/5 - لا يوجد انقباض</option>
-<option>1/5 - انقباض بسيط</option>
-<option>2/5 - حركة مع إزالة الجاذبية</option>
-<option>3/5 - ضد الجاذبية</option>
-<option>4/5 - ضد مقاومة متوسطة</option>
-<option>5/5 - قوة طبيعية</option>
+
+<option value="">درجة القوة 0 - 5</option>
+<option value="0">0/5 - لا يوجد انقباض</option>
+<option value="1">1/5 - انقباض بسيط</option>
+<option value="2">2/5 - حركة مع إزالة الجاذبية</option>
+<option value="3">3/5 - ضد الجاذبية</option>
+<option value="4">4/5 - ضد مقاومة متوسطة</option>
+<option value="5">5/5 - قوة طبيعية</option>
+
 </select>
 
 
-<h3>التوازن</h3>
+<h3>التوازن العام</h3>
 
 <select id="balance">
-<option>تقييم التوازن</option>
+
+<option value="">تقييم التوازن</option>
 <option>طبيعي</option>
 <option>ضعيف</option>
 <option>متوسط</option>
 <option>شديد الضعف</option>
+
 </select>
 
-<textarea placeholder="ملاحظات الأخصائي"></textarea>
+
+<!-- GENERAL BALANCE ASSESSMENT -->
+
+<div id="generalBalanceSection" class="section hidden">
+
+<h2>⚖️ تقييم التوازن العام</h2>
+
+<p>
+General Balance Assessment
+</p>
+
+<p class="note">
+اختبارات التوازن متاحة للحالات العصبية والعضلية
+والحركية وغيرها حسب احتياج المريض.
+</p>
+
+<h3>1. Single Leg Stance</h3>
+
+<label>مدة الوقوف على الرجل اليمنى (ثانية)</label>
+<input type="number" id="singleLegRight" min="0" step="0.1" placeholder="المدة بالثواني">
+
+<label>مدة الوقوف على الرجل اليسرى (ثانية)</label>
+<input type="number" id="singleLegLeft" min="0" step="0.1" placeholder="المدة بالثواني">
+
+
+<h3>2. Romberg Test</h3>
+
+<label>العينان مفتوحتان</label>
+<input type="number" id="rombergOpen" min="0" step="0.1" placeholder="مدة الثبات بالثواني">
+
+<label>العينان مغلقتان</label>
+<input type="number" id="rombergClosed" min="0" step="0.1" placeholder="مدة الثبات بالثواني">
+
+
+<h3>3. Tandem Stance</h3>
+
+<label>مدة الوقوف المتتالي (ثانية)</label>
+<input type="number" id="tandemTime" min="0" step="0.1" placeholder="المدة بالثواني">
+
+
+<h3>4. Timed Up and Go (TUG)</h3>
+
+<label>زمن الاختبار (ثانية)</label>
+<input type="number" id="tugTime" min="0" step="0.1" placeholder="الزمن بالثواني">
+
+
+<h3>5. Sit to Stand</h3>
+
+<label>عدد مرات الجلوس والوقوف</label>
+<input type="number" id="sitToStandReps" min="0" placeholder="عدد التكرارات">
+
+<label>زمن الاختبار (ثانية)</label>
+<input type="number" id="sitToStandTime" min="0" step="0.1" placeholder="الزمن بالثواني">
+
+
+<h3>درجة التوازن</h3>
+
+<input type="number" id="balanceScore" min="0" max="10" step="0.1" placeholder="درجة التقييم من 0 إلى 10">
+
+<p class="note">
+تُسجل نتائج الاختبارات كلٌّ على حدة،
+ولا تُدمج في درجة واحدة دون مقياس معتمد.
+</p>
+
+</div>
+
+
+<!-- PPPD ASSESSMENT -->
+
+<div id="pppdSection" class="section hidden">
+
+<h2>🧠 تقييم PPPD</h2>
+
+<p>
+Persistent Postural-Perceptual Dizziness
+</p>
+
+<p class="note">
+تقييم الدوار الإدراكي الوضعي المستمر
+باستخدام ظروف حسية وبصرية مختلفة.
+</p>
+
+
+<h3>1. تقييم الظروف البصرية</h3>
+
+<label>حالة العينين</label>
+
+<select id="pppdEyes">
+<option value="">اختيار الحالة</option>
+<option>مفتوحتان</option>
+<option>مغلقتان</option>
+</select>
+
+
+<h3>2. تقييم السطح</h3>
+
+<label>نوع السطح</label>
+
+<select id="pppdSurface">
+<option value="">اختيار السطح</option>
+<option>سطح ثابت</option>
+<option>سطح غير ثابت</option>
+</select>
+
+
+<h3>3. المؤثرات البصرية</h3>
+
+<label>حالة المؤثرات البصرية</label>
+
+<select id="pppdVisualMotion">
+<option value="">اختيار الحالة</option>
+<option>بدون مؤثرات بصرية متحركة</option>
+<option>مع مؤثرات بصرية متحركة</option>
+</select>
+
+
+<h3>4. استبيان DHI</h3>
+
+<label>الدرجة الكلية DHI</label>
+
+<input type="number" id="dhiScore" min="0" max="100" placeholder="الدرجة من 0 إلى 100">
+
+<p class="note">
+يُدخل مجموع الاستبيان المعتمد من 25 سؤالاً،
+وفق طريقة التصحيح الأصلية.
+</p>
+
+
+<h3>5. استبيان Niigata PPPD Questionnaire</h3>
+
+<label>الدرجة الكلية للاستبيان</label>
+
+<input type="number" id="niigataScore" min="0" step="1" placeholder="أدخل الدرجة المحسوبة">
+
+<p class="note">
+تُسجل الدرجة وفق نموذج الاستبيان وطريقة التصحيح المعتمدة.
+لا يتم افتراض مدى للدرجات دون تحديد نسخة النموذج.
+</p>
+
+
+<h3>ملاحظات التقييم الدهليزي</h3>
+
+<textarea id="pppdNotes" placeholder="ملاحظات الأخصائي حول الدوار والحركة والظروف الحسية"></textarea>
+
+</div>
+
+
+<!-- SPECIALIST NOTES -->
+
+<h3>ملاحظات الأخصائي العامة</h3>
+
+<textarea id="notes" placeholder="اكتب ملاحظات الأخصائي هنا"></textarea>
 
 
 <button onclick="saveEvaluation()">
@@ -173,46 +392,174 @@ PhysioVision AI – M² Edition
 </button>
 
 </div>
-
 </div>
+
+
 <script>
 
-let patientData = JSON.parse(localStorage.getItem("patientData"));
+// قراءة بيانات المريض
 
-if(patientData){
+let patientData = {};
 
-document.querySelector('input[placeholder="اسم المريض"]').value =
+try{
+patientData = JSON.parse(
+localStorage.getItem("patientData")
+) || {};
+}catch(error){
+patientData = {};
+}
+
+
+// إظهار اسم المريض
+
+document.getElementById("patientName").value =
 patientData.name || "";
+
+
+// إظهار وحدات التقييم حسب الاختيار
+
+function updateAssessmentModules(){
+
+let category =
+document.getElementById("category").value;
+
+let diagnosis =
+document.getElementById("diagnosis").value;
+
+
+let generalBalance =
+category === "General Balance Assessment" ||
+diagnosis === "Balance Impairment";
+
+
+let pppd =
+category === "Vestibular Rehabilitation" ||
+diagnosis === "PPPD";
+
+
+document.getElementById("generalBalanceSection")
+.classList.toggle("hidden",!generalBalance);
+
+
+document.getElementById("pppdSection")
+.classList.toggle("hidden",!pppd);
 
 }
 
 
-// حفظ التقييم
+// حفظ البيانات
 
 function saveEvaluation(){
 
+let patientName =
+document.getElementById("patientName").value.trim();
+
+
+if(!patientName){
+alert("يرجى إدخال اسم المريض");
+return;
+}
+
+
+let category =
+document.getElementById("category").value;
+
+
+let diagnosis =
+document.getElementById("diagnosis").value;
+
+
+// بيانات التقييم القديمة
+
 let evaluationData = {
 
-patientName: document.querySelector('input[placeholder="اسم المريض"]').value,
+patientName: patientName,
 
-ageGroup: document.querySelectorAll("select")[0].value,
+ageGroup:
+document.getElementById("ageGroup").value,
 
-category: document.querySelectorAll("select")[1].value,
+category: category,
 
-diagnosis: document.querySelectorAll("select")[2].value,
+diagnosis: diagnosis,
 
-pain: document.getElementById("pain").value,
+pain:
+document.getElementById("pain").value,
 
-joint: document.getElementById("joint").value,
+joint:
+document.getElementById("joint").value,
 
-muscleStrength: document.getElementById("muscleStrength").value,
+muscleStrength:
+document.getElementById("muscleStrength").value,
 
-balance: document.getElementById("balance").value,
+balance:
+document.getElementById("balance").value,
 
-notes: document.querySelector("textarea").value
+notes:
+document.getElementById("notes").value,
+
+
+// بيانات وحدة التوازن العامة
+
+balanceAssessment: {
+
+singleLegRight:
+document.getElementById("singleLegRight").value,
+
+singleLegLeft:
+document.getElementById("singleLegLeft").value,
+
+rombergOpen:
+document.getElementById("rombergOpen").value,
+
+rombergClosed:
+document.getElementById("rombergClosed").value,
+
+tandemTime:
+document.getElementById("tandemTime").value,
+
+tugTime:
+document.getElementById("tugTime").value,
+
+sitToStandReps:
+document.getElementById("sitToStandReps").value,
+
+sitToStandTime:
+document.getElementById("sitToStandTime").value,
+
+balanceScore:
+document.getElementById("balanceScore").value
+
+},
+
+
+// بيانات وحدة PPPD
+
+pppdAssessment: {
+
+eyes:
+document.getElementById("pppdEyes").value,
+
+surface:
+document.getElementById("pppdSurface").value,
+
+visualMotion:
+document.getElementById("pppdVisualMotion").value,
+
+dhiScore:
+document.getElementById("dhiScore").value,
+
+niigataScore:
+document.getElementById("niigataScore").value,
+
+notes:
+document.getElementById("pppdNotes").value
+
+}
 
 };
 
+
+// حفظ بنفس المفتاح القديم
 
 localStorage.setItem(
 "evaluationData",
@@ -220,17 +567,22 @@ JSON.stringify(evaluationData)
 );
 
 
+// الانتقال إلى اختبار الحركة
+
 window.location.href="movement.html";
 
 }
+
+
+// الرجوع
+
 function goBack(){
 
 window.location.href="dashboard.html";
 
 }
 
-
 </script>
-</body>
 
+</body>
 </html>
