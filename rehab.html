@@ -1,109 +1,75 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>البرنامج التأهيلي - PhysioVision AI</title>
 
 <style>
-* {
-    box-sizing: border-box;
+*{box-sizing:border-box}
+
+body{
+margin:0;
+padding:25px 15px;
+font-family:Arial,sans-serif;
+background:linear-gradient(135deg,#0b1f3a,#1b6ca8);
+color:white;
+text-align:center;
 }
 
-body {
-    margin: 0;
-    padding: 25px 15px;
-    font-family: Arial, sans-serif;
-    background: linear-gradient(135deg,#0b1f3a,#1b6ca8);
-    color: white;
-    text-align: center;
+h1{margin-bottom:25px}
+
+.card{
+background:#ffffff22;
+border:1px solid #ffffff30;
+padding:25px;
+border-radius:20px;
+max-width:850px;
+margin:auto;
+text-align:right;
 }
 
-h1 {
-    margin-bottom: 25px;
+.info,.section{
+background:#ffffff15;
+padding:15px;
+border-radius:12px;
+margin-bottom:18px;
+line-height:2;
+overflow-wrap:anywhere;
 }
 
-.card {
-    background: #ffffff22;
-    border: 1px solid #ffffff30;
-    padding: 25px;
-    border-radius: 20px;
-    max-width: 850px;
-    margin: auto;
-    text-align: right;
+.section{margin-top:18px}
+
+h2,h3{color:#8eeaff}
+
+ul{padding-right:25px;line-height:2}
+li{margin-bottom:5px}
+
+.note{
+background:#f5c54222;
+border-right:4px solid #f5c542;
+padding:12px;
+border-radius:8px;
+margin-top:18px;
+line-height:1.9;
 }
 
-.info {
-    background: #ffffff15;
-    padding: 15px;
-    border-radius: 12px;
-    margin-bottom: 20px;
-    line-height: 2;
+button{
+border:none;
+padding:13px 25px;
+border-radius:10px;
+margin:10px 5px;
+cursor:pointer;
+font-size:16px;
+font-weight:bold;
 }
 
-.section {
-    background: #ffffff12;
-    padding: 15px;
-    border-radius: 12px;
-    margin-top: 18px;
-    line-height: 2;
-}
+.report-btn{background:#00c6a7;color:white}
+.back-btn{background:white;color:#0b1f3a}
 
-h2, h3 {
-    color: #8eeaff;
-}
-
-ul {
-    padding-right: 25px;
-    line-height: 2;
-}
-
-li {
-    margin-bottom: 5px;
-}
-
-.note {
-    background: #f5c54222;
-    border-right: 4px solid #f5c542;
-    padding: 12px;
-    border-radius: 8px;
-    margin-top: 18px;
-    line-height: 1.9;
-}
-
-button {
-    border: none;
-    padding: 13px 25px;
-    border-radius: 10px;
-    margin: 10px 5px;
-    cursor: pointer;
-    font-size: 16px;
-    font-weight: bold;
-}
-
-.report-btn {
-    background: #00c6a7;
-    color: white;
-}
-
-.back-btn {
-    background: white;
-    color: #0b1f3a;
-}
-
-.muted {
-    color: #dceeff;
-}
-
-@media(max-width:600px) {
-    body {
-        padding: 15px 10px;
-    }
-
-    .card {
-        padding: 17px;
-    }
+@media(max-width:600px){
+body{padding:15px 10px}
+.card{padding:17px}
 }
 </style>
 </head>
@@ -114,791 +80,782 @@ button {
 
 <div class="card">
 
-    <div class="info">
-        <p>اسم المريض: <strong id="patientName">--</strong></p>
-        <p>نوع الحالة: <strong id="category">--</strong></p>
-        <p>التشخيص: <strong id="diagnosis">--</strong></p>
-        <p>المفصل أو المنطقة: <strong id="joint">--</strong></p>
-        <p>مستوى الألم: <strong id="pain">--</strong></p>
-    </div>
+<div class="info">
+<h2>👤 بيانات المريض</h2>
+<p>اسم المريض: <strong id="patientName">--</strong></p>
+<p>نوع الحالة: <strong id="category">--</strong></p>
+<p>التشخيص: <strong id="diagnosis">--</strong></p>
+<p>المفصل أو المنطقة: <strong id="joint">--</strong></p>
+<p>مستوى الألم: <strong id="pain">--</strong></p>
+<p>قوة العضلات: <strong id="muscle">--</strong></p>
+</div>
 
-    <div id="plan">
-        جاري تحميل البرنامج التأهيلي...
-    </div>
+<div id="plan">
+جاري تحميل البرنامج التأهيلي...
+</div>
 
-    <div id="assessmentResults"></div>
+<div id="assessmentResults"></div>
 
-    <div id="movementResults"></div>
+<div id="movementResults"></div>
 
-    <div class="note">
-        <strong>تنبيه:</strong>
-        هذه خطة تأهيلية مقترحة لدعم التقييم، وليست بديلاً عن الفحص السريري.
-        يجب أن يحدد أخصائي العلاج الطبيعي التمارين وشدتها ومدتها وفق حالة المريض
-        ومرحلة الإصابة وموانع العلاج.
-    </div>
+<div class="note">
+<strong>تنبيه:</strong>
+هذه خطة تأهيلية مقترحة لدعم التقييم وليست بديلاً عن الفحص السريري.
+يجب تحديد التمارين وشدتها ومدتها وفق حالة المريض وموانع العلاج.
+</div>
 
 </div>
 
 <br>
 
 <button class="report-btn" onclick="goReports()">
-    📊 عرض التقارير
+📊 عرض التقارير
 </button>
 
 <button class="back-btn" onclick="history.back()">
-    ↩ رجوع
+↩ رجوع
 </button>
-
 
 <script>
 
 // =====================================
-// 1. البرامج التأهيلية
+// 1. قراءة البيانات
 // =====================================
 
-const rehabPrograms = {
+function readStorage(key){
+try{
+const value=JSON.parse(localStorage.getItem(key));
+return value && typeof value==="object" ? value : {};
+}catch(error){
+console.error(error);
+return {};
+}
+}
 
-"خشونة الركبة": {
-    goals: [
-        "تقليل الألم وتحسين الوظيفة اليومية",
-        "زيادة مدى حركة الركبة",
-        "تقوية العضلة الرباعية",
-        "تحسين القدرة على المشي والتوازن"
-    ],
-    exercises: [
-        "Straight Leg Raise",
-        "Quadriceps Setting",
-        "تمارين مدى الحركة ROM",
-        "تمارين تقوية عضلات الفخذ",
-        "تمارين التوازن حسب قدرة المريض"
-    ],
-    duration: "8 أسابيع، وتُعدّل حسب الاستجابة العلاجية"
-},
+const patientData=readStorage("patientData");
+const evaluationData=readStorage("evaluationData");
+const resultData=readStorage("resultData");
 
-"إصابات الركبة": {
-    goals: [
-        "تقليل الألم والتورم",
-        "استعادة مدى حركة الركبة",
-        "تقوية عضلات الفخذ",
-        "تحسين ثبات المفصل"
-    ],
-    exercises: [
-        "Straight Leg Raise",
-        "Quadriceps Setting",
-        "تمارين مدى الحركة ROM",
-        "تمارين التوازن",
-        "التدريب الوظيفي التدريجي"
-    ],
-    duration: "6 - 8 أسابيع حسب الإصابة"
-},
-
-"الكتف": {
-    goals: [
-        "تقليل الألم",
-        "استعادة مدى حركة الكتف",
-        "تقوية عضلات الكتف ولوح الكتف",
-        "تحسين الثبات والتحكم الحركي"
-    ],
-    exercises: [
-        "تمرين البندول Pendulum",
-        "رفع الذراع للأمام Shoulder Flexion",
-        "رفع الذراع للجانب Shoulder Abduction",
-        "الدوران الخارجي والداخلي للكتف",
-        "تمارين الشريط المطاطي",
-        "Wall Slide",
-        "تمارين الثبات والتحكم"
-    ],
-    duration: "8 أسابيع حسب الحالة"
-},
-
-"الكوع": {
-    goals: [
-        "تقليل الألم",
-        "استعادة حركة الكوع",
-        "تقوية عضلات الذراع",
-        "تحسين الوظيفة اليومية"
-    ],
-    exercises: [
-        "تمارين ثني ومد الكوع",
-        "تمارين مدى الحركة ROM",
-        "تمارين المقاومة الخفيفة",
-        "تمارين الشريط المطاطي"
-    ],
-    duration: "6 أسابيع حسب الحالة"
-},
-
-"الكاحل": {
-    goals: [
-        "تقليل الألم والتورم",
-        "استعادة حركة الكاحل",
-        "تحسين التوازن والمشي",
-        "تقوية عضلات الساق"
-    ],
-    exercises: [
-        "تحريك القدم للأعلى والأسفل",
-        "دوران الكاحل",
-        "تمارين الشريط المطاطي للكاحل",
-        "تمارين التوازن بإشراف",
-        "تمارين المشي"
-    ],
-    duration: "6 - 8 أسابيع"
-},
-
-"الرسغ": {
-    goals: [
-        "تقليل الألم",
-        "تحسين مدى حركة الرسغ",
-        "زيادة قوة عضلات اليد",
-        "تحسين الوظيفة اليومية"
-    ],
-    exercises: [
-        "تمارين ثني وبسط الرسغ",
-        "تمارين مدى الحركة ROM",
-        "تمارين الشريط المطاطي",
-        "تمارين تقوية اليد",
-        "تمارين القبض والإفلات"
-    ],
-    duration: "6 أسابيع حسب الحالة"
-},
-
-"الورك": {
-    goals: [
-        "تقليل الألم",
-        "تحسين مدى حركة الورك",
-        "تقوية عضلات الحوض والفخذ",
-        "تحسين المشي والتوازن"
-    ],
-    exercises: [
-        "تمارين مدى حركة الورك",
-        "رفع الرجل جانبياً",
-        "Bridge Exercise",
-        "تمارين تقوية عضلات الحوض",
-        "تمارين المشي والتوازن"
-    ],
-    duration: "8 أسابيع حسب الحالة"
-},
-
-"الركبة": {
-    goals: [
-        "تقليل الألم والتورم",
-        "استعادة مدى حركة الركبة",
-        "تقوية عضلات الفخذ",
-        "تحسين الثبات والتوازن"
-    ],
-    exercises: [
-        "Quadriceps Setting",
-        "Straight Leg Raise",
-        "ثني ومد الركبة",
-        "Half Squat",
-        "Step Up",
-        "تمارين التوازن"
-    ],
-    duration: "6 - 8 أسابيع"
-},
-
-"تأهيل الأطفال": {
-    goals: [
-        "تطوير المهارات الحركية",
-        "تحسين التوازن والتناسق",
-        "زيادة القوة العضلية",
-        "تحسين التحكم في الحركة"
-    ],
-    exercises: [
-        "تمارين التطور الحركي",
-        "تمارين التوازن المناسبة للعمر",
-        "تمارين المشي",
-        "تمارين التقوية",
-        "تمارين التناسق الحركي"
-    ],
-    duration: "حسب العمر والحالة"
-},
-
-"تأهيل كبار سن": {
-    goals: [
-        "تحسين القوة العضلية",
-        "تقليل خطر السقوط",
-        "تحسين التوازن والمشي",
-        "الحفاظ على الاستقلالية"
-    ],
-    exercises: [
-        "تمارين القوة الخفيفة",
-        "تمارين التوازن الآمنة",
-        "تمارين المشي",
-        "تمارين المرونة",
-        "تدريب الوقوف والجلوس"
-    ],
-    duration: "قد يصل إلى 12 أسبوعاً حسب الحالة"
-},
-
-"مابعد العمليات": {
-    goals: [
-        "تقليل الألم والتورم",
-        "استعادة مدى الحركة",
-        "زيادة القوة العضلية",
-        "العودة للنشاط اليومي"
-    ],
-    exercises: [
-        "تمارين مدى الحركة ROM",
-        "تمارين التقوية التدريجية",
-        "تمارين المشي",
-        "تمارين التوازن"
-    ],
-    duration: "حسب نوع العملية ومرحلة التعافي"
-},
-
-"مابعد الكسور": {
-    goals: [
-        "استعادة الحركة الطبيعية",
-        "زيادة قوة العضلات",
-        "تحسين المشي والتوازن"
-    ],
-    exercises: [
-        "تمارين مدى الحركة ROM",
-        "تمارين التقوية",
-        "نقل الوزن تدريجياً عند السماح",
-        "تمارين التوازن",
-        "المشي التدريجي"
-    ],
-    duration: "8 - 12 أسبوعاً أو حسب مرحلة الالتئام"
-},
-
-"آلام أسفل الظهر": {
-    goals: [
-        "تقليل الألم",
-        "تحسين مرونة العمود الفقري",
-        "تقوية عضلات البطن والظهر",
-        "تحسين وضعية الجسم"
-    ],
-    exercises: [
-        "Pelvic Tilt",
-        "Cat Camel",
-        "McKenzie Exercise عند ملاءمته",
-        "تمارين الإطالة",
-        "تقوية عضلات الجذع"
-    ],
-    duration: "6 - 8 أسابيع حسب الحالة"
-},
-
-"السكتة الدماغية": {
-    goals: [
-        "تحسين التحكم الحركي",
-        "تطوير القدرة على المشي",
-        "تحسين التوازن",
-        "تحسين الوظيفة الحركية للأطراف"
-    ],
-    exercises: [
-        "تدريب المشي",
-        "تمارين نقل الوزن",
-        "تمارين التوازن",
-        "تمارين التناسق الحركي",
-        "التدريب الوظيفي"
-    ],
-    duration: "حسب تطور الحالة"
-},
-
-"باركنسون": {
-    goals: [
-        "تحسين المشي",
-        "تحسين التوازن",
-        "زيادة التحكم الحركي",
-        "تحسين المرونة والقدرة الوظيفية"
-    ],
-    exercises: [
-        "تدريب المشي",
-        "تمارين التوازن",
-        "تمارين التناسق الحركي",
-        "تمارين المرونة",
-        "تدريبات الحركة الواسعة"
-    ],
-    duration: "حسب الحالة والاستجابة"
-},
-
-"الإصابات رياضية": {
-    goals: [
-        "تقليل الألم",
-        "استعادة القوة والمرونة",
-        "العودة للنشاط الرياضي",
-        "تحسين الأداء الوظيفي"
-    ],
-    exercises: [
-        "تمارين الإطالة",
-        "تمارين المقاومة",
-        "تمارين التوازن",
-        "التدريب الوظيفي",
-        "التدرج في العودة للنشاط الرياضي"
-    ],
-    duration: "6 - 12 أسبوعاً حسب الإصابة"
-},
-
-"الأمراض العصبية": {
-    goals: [
-        "تحسين التحكم العصبي العضلي",
-        "تحسين التوازن",
-        "زيادة القدرة الوظيفية"
-    ],
-    exercises: [
-        "تمارين المشي",
-        "تمارين التوازن",
-        "تمارين التناسق الحركي",
-        "تمارين التحكم بالحركة",
-        "التدريب الوظيفي"
-    ],
-    duration: "حسب نوع المرض"
-},
-
-"إصابات عظام": {
-    goals: [
-        "تقليل الألم",
-        "استعادة الحركة",
-        "زيادة قوة العضلات",
-        "تحسين الوظيفة"
-    ],
-    exercises: [
-        "تمارين مدى الحركة ROM",
-        "تمارين التقوية",
-        "تمارين التوازن",
-        "التدريب الوظيفي"
-    ],
-    duration: "حسب نوع الإصابة"
-},
-
-"إصابات أربطة": {
-    goals: [
-        "تقليل الألم والتورم",
-        "تحسين ثبات المفصل",
-        "تقوية العضلات المحيطة",
-        "استعادة الوظيفة"
-    ],
-    exercises: [
-        "تمارين الثبات",
-        "تمارين المقاومة",
-        "تمارين التوازن",
-        "تمارين مدى الحركة ROM"
-    ],
-    duration: "6 - 12 أسبوعاً حسب شدة الإصابة"
-},
+// بيانات التقييم الحالي لها الأولوية
+const data={
+...resultData,
+...patientData,
+...evaluationData
+};
 
 // =====================================
-// برنامج اضطرابات التوازن
+// 2. أدوات مساعدة
 // =====================================
 
-"Balance Impairment": {
-    goals: [
-        "تحسين التحكم في وضعية الجسم",
-        "تحسين التوازن الثابت والديناميكي",
-        "تحسين نقل الوزن بين الطرفين",
-        "تحسين القدرة على الوقوف والمشي",
-        "تقليل خطر السقوط"
-    ],
-    exercises: [
-        "تمارين نقل الوزن Weight Shifting",
-        "الوقوف مع توسيع وتقليل قاعدة الارتكاز تدريجياً",
-        "تمارين Tandem Stance بإشراف",
-        "تمارين Single Leg Stance عند الأمان",
-        "التدريب على النهوض والجلوس Sit to Stand",
-        "تدريب المشي وتغيير الاتجاه",
-        "تمارين التحكم بالجذع"
-    ],
-    duration: "6 - 8 أسابيع كبداية، وتُعدّل حسب نتائج التقييم"
-},
+function valueOf(...values){
+for(const value of values){
+if(value!==undefined && value!==null && value!==""){
+return value;
+}
+}
+return "--";
+}
 
-"General Balance Assessment": {
-    goals: [
-        "تقييم التوازن الثابت والديناميكي",
-        "تحسين التحكم في وضعية الجسم",
-        "تحسين التناسق الحركي",
-        "تحسين القدرة على الانتقال من الجلوس إلى الوقوف",
-        "تقليل خطر السقوط"
-    ],
-    exercises: [
-        "Weight Shifting",
-        "Tandem Stance",
-        "تمارين الوقوف الآمن",
-        "Sit to Stand",
-        "تمارين نقل الوزن",
-        "تدريب المشي والتوازن",
-        "تمارين التحكم بالجذع"
-    ],
-    duration: "تُحدد بعد التقييم السريري"
-},
+function safeText(value){
+return String(value)
+.replaceAll("&","&amp;")
+.replaceAll("<","&lt;")
+.replaceAll(">","&gt;")
+.replaceAll('"',"&quot;")
+.replaceAll("'","&#039;");
+}
+
+function display(value,suffix=""){
+if(value===undefined || value===null || value===""){
+return "--";
+}
+return safeText(value)+suffix;
+}
 
 // =====================================
-// برنامج التأهيل الدهليزي و PPPD
+// 3. عرض بيانات المريض
 // =====================================
 
-"PPPD": {
-    goals: [
-        "تحسين تحمل الحركة والمثيرات البصرية تدريجياً",
-        "تحسين التوازن والتكامل الحسي",
-        "تحسين القدرة على المشي والحركة اليومية",
-        "تقليل تأثير الأعراض على الأنشطة اليومية",
-        "زيادة الثقة أثناء الحركة"
-    ],
-    exercises: [
-        "تمارين التكيف البصري Vestibular Adaptation حسب التقييم",
-        "تمارين تثبيت النظر Gaze Stabilization عند ملاءمتها",
-        "التعرض التدريجي للحركة البصرية Visual Motion Habituation",
-        "تمارين التوازن مع تغيير قاعدة الارتكاز تدريجياً",
-        "تدريبات التوازن مع اختلاف المدخلات الحسية بإشراف",
-        "تدريب المشي مع حركات الرأس تدريجياً",
-        "التثقيف حول الأعراض وتنظيم النشاط اليومي"
-    ],
-    duration: "برنامج تدريجي يُراجع دورياً حسب استجابة المريض"
+document.getElementById("patientName").textContent=
+valueOf(evaluationData.patientName,patientData.name);
+
+document.getElementById("category").textContent=
+valueOf(evaluationData.category,patientData.category);
+
+document.getElementById("diagnosis").textContent=
+valueOf(evaluationData.diagnosis,patientData.diagnosis);
+
+document.getElementById("joint").textContent=
+valueOf(evaluationData.joint,evaluationData.selectedJoint);
+
+document.getElementById("pain").textContent=
+valueOf(evaluationData.pain,patientData.pain)==="--"
+?"--"
+:valueOf(evaluationData.pain,patientData.pain)+" / 10";
+
+document.getElementById("muscle").textContent=
+valueOf(evaluationData.muscleStrength);
+
+// =====================================
+// 4. البرامج التأهيلية
+// =====================================
+
+const rehabPrograms={
+
+"خشونة الركبة":{
+goals:[
+"تقليل الألم وتحسين الوظيفة اليومية",
+"زيادة مدى حركة الركبة",
+"تقوية العضلة الرباعية",
+"تحسين المشي والتوازن"
+],
+exercises:[
+"Quadriceps Setting",
+"Straight Leg Raise",
+"تمارين مدى الحركة ROM",
+"تمارين تقوية عضلات الفخذ",
+"تمارين التوازن حسب قدرة المريض"
+],
+duration:"8 أسابيع حسب الاستجابة"
 },
 
-"Vestibular Rehabilitation": {
-    goals: [
-        "تحسين التوازن والتوجه المكاني",
-        "تحسين تحمل حركة الرأس والجسم",
-        "تحسين ثبات النظر أثناء الحركة",
-        "تحسين المشي والقدرة الوظيفية",
-        "تحسين التكيف مع المثيرات البصرية والحسية"
-    ],
-    exercises: [
-        "Gaze Stabilization",
-        "تمارين حركة العين والرأس حسب التشخيص",
-        "تمارين التوازن الثابت والديناميكي",
-        "التعرض التدريجي للمثيرات البصرية",
-        "تمارين المشي مع حركة الرأس",
-        "تمارين التكامل الحسي"
-    ],
-    duration: "حسب التشخيص الدهليزي واستجابة المريض"
+"إصابات الركبة":{
+goals:[
+"تقليل الألم والتورم",
+"استعادة مدى الحركة",
+"تقوية عضلات الفخذ",
+"تحسين ثبات المفصل"
+],
+exercises:[
+"Straight Leg Raise",
+"Quadriceps Setting",
+"تمارين ROM",
+"تمارين التوازن",
+"التدريب الوظيفي التدريجي"
+],
+duration:"6 - 8 أسابيع حسب الإصابة"
+},
+
+"الركبة":{
+goals:[
+"تقليل الألم والتورم",
+"استعادة حركة الركبة",
+"تقوية عضلات الفخذ",
+"تحسين الثبات والتوازن"
+],
+exercises:[
+"Quadriceps Setting",
+"Straight Leg Raise",
+"ثني ومد الركبة",
+"Half Squat",
+"Step Up",
+"تمارين التوازن"
+],
+duration:"6 - 8 أسابيع"
+},
+
+"الكتف":{
+goals:[
+"تقليل الألم",
+"استعادة مدى حركة الكتف",
+"تقوية عضلات الكتف ولوح الكتف",
+"تحسين الثبات والتحكم الحركي"
+],
+exercises:[
+"Pendulum",
+"Shoulder Flexion",
+"Shoulder Abduction",
+"الدوران الداخلي والخارجي",
+"Wall Slide",
+"تمارين الشريط المطاطي"
+],
+duration:"8 أسابيع حسب الحالة"
+},
+
+"الكوع":{
+goals:[
+"تقليل الألم",
+"استعادة حركة الكوع",
+"تقوية عضلات الذراع",
+"تحسين الوظيفة اليومية"
+],
+exercises:[
+"تمارين ثني ومد الكوع",
+"تمارين ROM",
+"تمارين المقاومة الخفيفة",
+"تمارين الشريط المطاطي"
+],
+duration:"6 أسابيع"
+},
+
+"الرسغ":{
+goals:[
+"تقليل الألم",
+"تحسين مدى الحركة",
+"زيادة قوة عضلات اليد",
+"تحسين الوظيفة اليومية"
+],
+exercises:[
+"تمارين ثني وبسط الرسغ",
+"تمارين ROM",
+"تمارين القبض والإفلات",
+"تمارين تقوية اليد"
+],
+duration:"6 أسابيع"
+},
+
+"الورك":{
+goals:[
+"تقليل الألم",
+"تحسين مدى حركة الورك",
+"تقوية عضلات الحوض والفخذ",
+"تحسين المشي والتوازن"
+],
+exercises:[
+"تمارين مدى حركة الورك",
+"رفع الرجل جانبياً",
+"Bridge Exercise",
+"تمارين تقوية الحوض",
+"تمارين المشي والتوازن"
+],
+duration:"8 أسابيع"
+},
+
+"الكاحل":{
+goals:[
+"تقليل الألم والتورم",
+"استعادة حركة الكاحل",
+"تحسين التوازن والمشي",
+"تقوية عضلات الساق"
+],
+exercises:[
+"تحريك القدم للأعلى والأسفل",
+"دوران الكاحل",
+"تمارين الشريط المطاطي",
+"تمارين التوازن",
+"تمارين المشي"
+],
+duration:"6 - 8 أسابيع"
+},
+
+"آلام أسفل الظهر":{
+goals:[
+"تقليل الألم",
+"تحسين مرونة العمود الفقري",
+"تقوية عضلات البطن والظهر",
+"تحسين وضعية الجسم"
+],
+exercises:[
+"Pelvic Tilt",
+"Cat Camel",
+"تمارين الإطالة",
+"تقوية عضلات الجذع",
+"McKenzie عند ملاءمته"
+],
+duration:"6 - 8 أسابيع"
+},
+
+"السكتة الدماغية":{
+goals:[
+"تحسين التحكم الحركي",
+"تطوير القدرة على المشي",
+"تحسين التوازن",
+"تحسين الوظيفة الحركية للأطراف"
+],
+exercises:[
+"تدريب المشي",
+"تمارين نقل الوزن",
+"تمارين التوازن",
+"تمارين التناسق الحركي",
+"التدريب الوظيفي"
+],
+duration:"حسب تطور الحالة"
+},
+
+"باركنسون":{
+goals:[
+"تحسين المشي",
+"تحسين التوازن",
+"زيادة التحكم الحركي",
+"تحسين المرونة"
+],
+exercises:[
+"تدريب المشي",
+"تمارين التوازن",
+"تمارين التناسق الحركي",
+"تمارين الحركة الواسعة",
+"تمارين المرونة"
+],
+duration:"حسب الاستجابة"
+},
+
+"تأهيل الأطفال":{
+goals:[
+"تطوير المهارات الحركية",
+"تحسين التوازن والتناسق",
+"زيادة القوة العضلية",
+"تحسين التحكم الحركي"
+],
+exercises:[
+"تمارين التطور الحركي",
+"تمارين التوازن المناسبة للعمر",
+"تمارين المشي",
+"تمارين التقوية",
+"تمارين التناسق"
+],
+duration:"حسب العمر والحالة"
+},
+
+"تأهيل كبار سن":{
+goals:[
+"تحسين القوة العضلية",
+"تقليل خطر السقوط",
+"تحسين التوازن والمشي",
+"الحفاظ على الاستقلالية"
+],
+exercises:[
+"تمارين القوة الخفيفة",
+"تمارين التوازن الآمنة",
+"تمارين المشي",
+"تمارين المرونة",
+"Sit to Stand"
+],
+duration:"حتى 12 أسبوعاً حسب الحالة"
+},
+
+"مابعد العمليات":{
+goals:[
+"تقليل الألم والتورم",
+"استعادة مدى الحركة",
+"زيادة القوة العضلية",
+"العودة للنشاط اليومي"
+],
+exercises:[
+"تمارين ROM",
+"تمارين التقوية التدريجية",
+"تمارين المشي",
+"تمارين التوازن"
+],
+duration:"حسب نوع العملية"
+},
+
+"مابعد الكسور":{
+goals:[
+"استعادة الحركة",
+"زيادة قوة العضلات",
+"تحسين المشي والتوازن"
+],
+exercises:[
+"تمارين ROM",
+"تمارين التقوية",
+"نقل الوزن عند السماح طبياً",
+"تمارين التوازن",
+"المشي التدريجي"
+],
+duration:"حسب مرحلة الالتئام"
+},
+
+"الإصابات رياضية":{
+goals:[
+"تقليل الألم",
+"استعادة القوة والمرونة",
+"العودة للنشاط الرياضي",
+"تحسين الأداء الوظيفي"
+],
+exercises:[
+"تمارين الإطالة",
+"تمارين المقاومة",
+"تمارين التوازن",
+"التدريب الوظيفي",
+"العودة التدريجية للنشاط"
+],
+duration:"6 - 12 أسبوعاً"
+},
+
+"إصابات أربطة":{
+goals:[
+"تقليل الألم والتورم",
+"تحسين ثبات المفصل",
+"تقوية العضلات المحيطة",
+"استعادة الوظيفة"
+],
+exercises:[
+"تمارين الثبات",
+"تمارين المقاومة",
+"تمارين التوازن",
+"تمارين ROM"
+],
+duration:"6 - 12 أسبوعاً حسب الإصابة"
+},
+
+"الأمراض العصبية":{
+goals:[
+"تحسين التحكم العصبي العضلي",
+"تحسين التوازن",
+"زيادة القدرة الوظيفية"
+],
+exercises:[
+"تمارين المشي",
+"تمارين التوازن",
+"تمارين التناسق الحركي",
+"تمارين التحكم بالحركة",
+"التدريب الوظيفي"
+],
+duration:"حسب نوع المرض"
+},
+
+"Balance Impairment":{
+goals:[
+"تحسين التحكم في وضعية الجسم",
+"تحسين التوازن الثابت والديناميكي",
+"تحسين نقل الوزن",
+"تحسين الوقوف والمشي",
+"تقليل خطر السقوط"
+],
+exercises:[
+"Weight Shifting",
+"Tandem Stance بإشراف",
+"Single Leg Stance عند الأمان",
+"Sit to Stand",
+"تدريب المشي وتغيير الاتجاه",
+"تمارين التحكم بالجذع"
+],
+duration:"6 - 8 أسابيع كبداية"
+},
+
+"General Balance Assessment":{
+goals:[
+"تقييم التوازن الثابت والديناميكي",
+"تحسين التحكم الوضعي",
+"تحسين التناسق الحركي",
+"تقليل خطر السقوط"
+],
+exercises:[
+"Weight Shifting",
+"Tandem Stance",
+"تمارين الوقوف الآمن",
+"Sit to Stand",
+"تدريب المشي والتوازن"
+],
+duration:"تحدد بعد التقييم"
+},
+
+"PPPD":{
+goals:[
+"تحسين تحمل الحركة والمثيرات البصرية تدريجياً",
+"تحسين التوازن والتكامل الحسي",
+"تحسين المشي والحركة اليومية",
+"زيادة الثقة أثناء الحركة"
+],
+exercises:[
+"Gaze Stabilization عند ملاءمتها",
+"Visual Motion Habituation",
+"تمارين التوازن التدريجية",
+"المشي مع حركات الرأس تدريجياً",
+"تنظيم النشاط اليومي"
+],
+duration:"برنامج تدريجي حسب استجابة المريض"
+},
+
+"Vestibular Rehabilitation":{
+goals:[
+"تحسين التوازن والتوجه المكاني",
+"تحسين تحمل حركة الرأس",
+"تحسين ثبات النظر",
+"تحسين المشي والقدرة الوظيفية"
+],
+exercises:[
+"Gaze Stabilization",
+"تمارين حركة العين والرأس",
+"تمارين التوازن الثابت والديناميكي",
+"المشي مع حركة الرأس",
+"تمارين التكامل الحسي"
+],
+duration:"حسب التشخيص الدهليزي"
 }
 
 };
 
-
 // =====================================
-// 2. قراءة البيانات بأمان
+// 5. اختيار البرنامج المناسب
 // =====================================
 
-function readStorage(key) {
-    try {
-        return JSON.parse(localStorage.getItem(key)) || {};
-    } catch (error) {
-        console.error("خطأ في قراءة البيانات:", key, error);
-        return {};
-    }
+function getProgram(){
+
+const diagnosis=String(data.diagnosis||"").trim();
+const category=String(data.category||"").trim();
+const joint=String(data.joint||data.selectedJoint||"").trim();
+
+if(rehabPrograms[diagnosis]){
+return rehabPrograms[diagnosis];
 }
 
-const patientData = readStorage("patientData");
-const evaluationData = readStorage("evaluationData");
-const resultData = readStorage("resultData");
+const d=diagnosis.toLowerCase();
+const c=category.toLowerCase();
 
-const data = {
-    ...patientData,
-    ...evaluationData,
-    ...resultData
-};
-
-
-// =====================================
-// 3. حماية النصوص المعروضة
-// =====================================
-
-function safeText(value) {
-    if (value === undefined || value === null || value === "") {
-        return "--";
-    }
-
-    return String(value)
-        .replaceAll("&", "&amp;")
-        .replaceAll("<", "&lt;")
-        .replaceAll(">", "&gt;")
-        .replaceAll('"', "&quot;")
-        .replaceAll("'", "&#039;");
+if(d.includes("pppd") || d.includes("دوار إدراكي")){
+return rehabPrograms["PPPD"];
 }
 
-function displayValue(value, suffix = "") {
-    if (value === undefined || value === null || value === "") {
-        return "--";
-    }
-
-    return safeText(value) + suffix;
+if(d.includes("vestibular") || d.includes("دهليزي") ||
+c.includes("vestibular") || c.includes("دهليزي")){
+return rehabPrograms["Vestibular Rehabilitation"];
 }
 
-
-// =====================================
-// 4. عرض بيانات المريض
-// =====================================
-
-document.getElementById("patientName").textContent =
-    data.patientName || data.name || "--";
-
-document.getElementById("category").textContent =
-    data.category || "--";
-
-document.getElementById("diagnosis").textContent =
-    data.diagnosis || "--";
-
-document.getElementById("joint").textContent =
-    data.joint || "--";
-
-document.getElementById("pain").textContent =
-    data.pain !== undefined && data.pain !== ""
-        ? data.pain + " / 10"
-        : "--";
-
-
-// =====================================
-// 5. اختيار البرنامج حسب التشخيص
-// =====================================
-
-function getProgram() {
-
-    const diagnosis = String(data.diagnosis || "").trim();
-    const category = String(data.category || "").trim();
-    const joint = String(data.joint || "").trim();
-
-    // التشخيص أولاً
-    if (rehabPrograms[diagnosis]) {
-        return rehabPrograms[diagnosis];
-    }
-
-    // معالجة أسماء اضطرابات التوازن
-    if (
-        diagnosis.toLowerCase().includes("balance") ||
-        diagnosis.includes("التوازن") ||
-        category.toLowerCase().includes("balance")
-    ) {
-        return rehabPrograms["Balance Impairment"];
-    }
-
-    // معالجة PPPD
-    if (
-        diagnosis.toUpperCase().includes("PPPD") ||
-        diagnosis.includes("الدوار الإدراكي") ||
-        category.toLowerCase().includes("vestibular") ||
-        category.includes("دهليزي")
-    ) {
-        return rehabPrograms["PPPD"];
-    }
-
-    // التخصص
-    if (rehabPrograms[category]) {
-        return rehabPrograms[category];
-    }
-
-    // المفصل
-    if (rehabPrograms[joint]) {
-        return rehabPrograms[joint];
-    }
-
-    return null;
+if(d.includes("balance") || d.includes("توازن") ||
+c.includes("balance")){
+return rehabPrograms["Balance Impairment"];
 }
 
-const program = getProgram();
-
-
-// =====================================
-// 6. عرض الخطة التأهيلية
-// =====================================
-
-const planElement = document.getElementById("plan");
-
-if (program) {
-
-    planElement.innerHTML = `
-
-        <div class="section">
-            <h2>🎯 الأهداف العلاجية</h2>
-            <ul>
-                ${program.goals.map(item =>
-                    `<li>${safeText(item)}</li>`
-                ).join("")}
-            </ul>
-        </div>
-
-        <div class="section">
-            <h2>🏃 التمارين المقترحة</h2>
-            <ul>
-                ${program.exercises.map(item =>
-                    `<li>${safeText(item)}</li>`
-                ).join("")}
-            </ul>
-        </div>
-
-        <div class="section">
-            <h2>📅 مدة البرنامج</h2>
-            <p>${safeText(program.duration)}</p>
-        </div>
-
-    `;
-
-} else {
-
-    planElement.innerHTML = `
-        <div class="section">
-            <h2>⚠️ لا توجد خطة مطابقة</h2>
-            <p>
-                لم يتم العثور على برنامج مطابق للتشخيص أو التخصص المسجل.
-                يرجى مراجعة بيانات التقييم.
-            </p>
-        </div>
-    `;
+if(d.includes("خشونة") && d.includes("ركبة")){
+return rehabPrograms["خشونة الركبة"];
 }
 
+if(d.includes("ركبة") || d.includes("knee")){
+return rehabPrograms["الركبة"];
+}
+
+if(d.includes("كتف") || d.includes("shoulder")){
+return rehabPrograms["الكتف"];
+}
+
+if(d.includes("كوع") || d.includes("elbow")){
+return rehabPrograms["الكوع"];
+}
+
+if(d.includes("رسغ") || d.includes("wrist")){
+return rehabPrograms["الرسغ"];
+}
+
+if(d.includes("ورك") || d.includes("hip")){
+return rehabPrograms["الورك"];
+}
+
+if(d.includes("كاحل") || d.includes("ankle")){
+return rehabPrograms["الكاحل"];
+}
+
+if(d.includes("ظهر") || d.includes("back")){
+return rehabPrograms["آلام أسفل الظهر"];
+}
+
+if(d.includes("سكتة") || d.includes("stroke")){
+return rehabPrograms["السكتة الدماغية"];
+}
+
+if(d.includes("باركنسون") || d.includes("parkinson")){
+return rehabPrograms["باركنسون"];
+}
+
+if(d.includes("أربطة") || d.includes("ligament")){
+return rehabPrograms["إصابات أربطة"];
+}
+
+if(d.includes("رياض") || d.includes("sport")){
+return rehabPrograms["الإصابات رياضية"];
+}
+
+if(d.includes("كسر") || d.includes("fracture")){
+return rehabPrograms["مابعد الكسور"];
+}
+
+if(d.includes("عملية") || d.includes("post-op")){
+return rehabPrograms["مابعد العمليات"];
+}
+
+if(rehabPrograms[category]){
+return rehabPrograms[category];
+}
+
+if(rehabPrograms[joint]){
+return rehabPrograms[joint];
+}
+
+return null;
+}
 
 // =====================================
-// 7. عرض نتائج اختبارات التوازن
+// 6. عرض البرنامج
 // =====================================
 
-const balance =
-    evaluationData.balanceAssessment ||
-    data.balanceAssessment ||
-    {};
+const planElement=document.getElementById("plan");
+const program=getProgram();
 
-const balanceFields = [
-    ["الوقوف على رجل واحدة - اليمنى", balance.singleLegRight, "ثانية"],
-    ["الوقوف على رجل واحدة - اليسرى", balance.singleLegLeft, "ثانية"],
-    ["Romberg - العينان مفتوحتان", balance.rombergOpen, "ثانية"],
-    ["Romberg - العينان مغلقتان", balance.rombergClosed, "ثانية"],
-    ["Tandem Stance", balance.tandemTime, "ثانية"],
-    ["Timed Up and Go (TUG)", balance.tugTime, "ثانية"],
-    ["Sit to Stand - عدد التكرارات", balance.sitToStandReps, "تكرار"],
-    ["Sit to Stand - الزمن", balance.sitToStandTime, "ثانية"],
-    ["درجة التوازن المسجلة", balance.balanceScore, " / 10"]
+if(program){
+
+planElement.innerHTML=`
+
+<div class="section">
+<h2>🎯 الأهداف العلاجية</h2>
+<ul>
+${program.goals.map(x=>`<li>${safeText(x)}</li>`).join("")}
+</ul>
+</div>
+
+<div class="section">
+<h2>🏃 التمارين المقترحة</h2>
+<ul>
+${program.exercises.map(x=>`<li>${safeText(x)}</li>`).join("")}
+</ul>
+</div>
+
+<div class="section">
+<h2>📅 مدة البرنامج</h2>
+<p>${safeText(program.duration)}</p>
+</div>
+
+`;
+
+}else{
+
+planElement.innerHTML=`
+<div class="section">
+<h2>⚠️ لا توجد خطة مطابقة</h2>
+<p>لم يتم العثور على برنامج مطابق للتشخيص أو التخصص أو المفصل المسجل.</p>
+<p>التشخيص الحالي: ${safeText(valueOf(data.diagnosis))}</p>
+<p>التخصص: ${safeText(valueOf(data.category))}</p>
+<p>المفصل: ${safeText(valueOf(data.joint,data.selectedJoint))}</p>
+</div>
+`;
+}
+
+// =====================================
+// 7. نتائج اختبارات التوازن
+// =====================================
+
+const balance=
+evaluationData.balanceAssessment ||
+resultData.balanceAssessment || {};
+
+const balanceFields=[
+["الوقوف على رجل واحدة - اليمنى",balance.singleLegRight,"ثانية"],
+["الوقوف على رجل واحدة - اليسرى",balance.singleLegLeft,"ثانية"],
+["Romberg - العينان مفتوحتان",balance.rombergOpen,"ثانية"],
+["Romberg - العينان مغلقتان",balance.rombergClosed,"ثانية"],
+["Tandem Stance",balance.tandemTime,"ثانية"],
+["Timed Up and Go (TUG)",balance.tugTime,"ثانية"],
+["Sit to Stand - التكرارات",balance.sitToStandReps,"تكرار"],
+["Sit to Stand - الزمن",balance.sitToStandTime,"ثانية"],
+["درجة التوازن",balance.balanceScore," / 10"]
 ];
 
-const hasBalanceData = balanceFields.some(
-    item => item[1] !== undefined &&
-            item[1] !== null &&
-            item[1] !== ""
+const hasBalanceData=balanceFields.some(
+item=>item[1]!==undefined && item[1]!==null && item[1]!==""
 );
 
-if (hasBalanceData) {
+if(hasBalanceData){
 
-    document.getElementById("assessmentResults").innerHTML = `
+document.getElementById("assessmentResults").innerHTML+=`
 
-        <div class="section">
-            <h2>⚖️ نتائج تقييم التوازن</h2>
+<div class="section">
+<h2>⚖️ نتائج تقييم التوازن</h2>
 
-            ${balanceFields.map(item => `
-                <p>
-                    <strong>${safeText(item[0])}:</strong>
-                    ${displayValue(item[1], item[2])}
-                </p>
-            `).join("")}
+${balanceFields.map(item=>`
+<p>
+<strong>${safeText(item[0])}:</strong>
+${display(item[1],item[2])}
+</p>
+`).join("")}
 
-        </div>
-    `;
+</div>
+`;
+
 }
 
-
 // =====================================
-// 8. عرض نتائج التقييم الدهليزي PPPD
+// 8. نتائج التقييم الدهليزي
 // =====================================
 
-const pppd =
-    evaluationData.pppdAssessment ||
-    data.pppdAssessment ||
-    {};
+const pppd=
+evaluationData.pppdAssessment ||
+resultData.pppdAssessment || {};
 
-const hasPppdData = Object.values(pppd).some(
-    value => value !== undefined &&
-             value !== null &&
-             value !== ""
+const hasPppdData=Object.values(pppd).some(
+v=>v!==undefined && v!==null && v!==""
 );
 
-if (hasPppdData) {
+if(hasPppdData){
 
-    document.getElementById("assessmentResults").innerHTML += `
+document.getElementById("assessmentResults").innerHTML+=`
 
-        <div class="section">
-            <h2>🧠 نتائج التقييم الدهليزي</h2>
+<div class="section">
+<h2>🧠 نتائج التقييم الدهليزي</h2>
 
-            <p>
-                <strong>حالة العين:</strong>
-                ${displayValue(pppd.eyes)}
-            </p>
+<p><strong>حالة العين:</strong> ${display(pppd.eyes)}</p>
+<p><strong>سطح الوقوف:</strong> ${display(pppd.surface)}</p>
+<p><strong>المثيرات البصرية:</strong> ${display(pppd.visualMotion)}</p>
+<p><strong>درجة DHI:</strong> ${display(pppd.dhiScore," / 100")}</p>
+<p><strong>نتيجة Niigata:</strong> ${display(pppd.niigataScore)}</p>
+<p><strong>الملاحظات:</strong> ${display(pppd.notes)}</p>
 
-            <p>
-                <strong>سطح الوقوف:</strong>
-                ${displayValue(pppd.surface)}
-            </p>
+</div>
+`;
 
-            <p>
-                <strong>المثيرات البصرية المتحركة:</strong>
-                ${displayValue(pppd.visualMotion)}
-            </p>
-
-            <p>
-                <strong>درجة DHI:</strong>
-                ${displayValue(pppd.dhiScore, " / 100")}
-            </p>
-
-            <p>
-                <strong>نتيجة Niigata PPPD Questionnaire:</strong>
-                ${displayValue(pppd.niigataScore)}
-            </p>
-
-            <p>
-                <strong>الملاحظات الدهليزية:</strong>
-                ${displayValue(pppd.notes)}
-            </p>
-
-        </div>
-    `;
 }
 
-
 // =====================================
-// 9. عرض نتائج تحليل الحركة
+// 9. نتائج تحليل الحركة
 // =====================================
 
-const hasMovementData =
-    resultData.rom !== undefined ||
-    resultData.reps !== undefined ||
-    resultData.quality ||
-    resultData.notes ||
-    resultData.bodySway !== undefined;
+const hasMovementData=
+resultData.rom!==undefined ||
+resultData.reps!==undefined ||
+resultData.maxAngle!==undefined ||
+resultData.minAngle!==undefined ||
+resultData.quality ||
+resultData.notes ||
+resultData.swayRange!==undefined ||
+resultData.bodySway!==undefined;
 
-if (hasMovementData) {
+if(hasMovementData){
 
-    document.getElementById("movementResults").innerHTML = `
+const sway=valueOf(resultData.swayRange,resultData.bodySway);
 
-        <div class="section">
-            <h2>📊 نتائج تحليل الحركة</h2>
+document.getElementById("movementResults").innerHTML=`
 
-            <p>
-                <strong>مدى الحركة ROM:</strong>
-                ${displayValue(resultData.rom, "°")}
-            </p>
+<div class="section">
+<h2>📊 نتائج تحليل الحركة بالذكاء الاصطناعي</h2>
 
-            <p>
-                <strong>عدد التكرارات:</strong>
-                ${displayValue(resultData.reps)}
-            </p>
+<p><strong>مدى الحركة ROM:</strong> ${display(resultData.rom,"°")}</p>
 
-            <p>
-                <strong>جودة الأداء:</strong>
-                ${displayValue(resultData.quality)}
-            </p>
+<p><strong>أقصى زاوية:</strong> ${display(resultData.maxAngle,"°")}</p>
 
-            <p>
-                <strong>تأرجح الجسم:</strong>
-                ${displayValue(resultData.bodySway)}
-            </p>
+<p><strong>أقل زاوية:</strong> ${display(resultData.minAngle,"°")}</p>
 
-            <p>
-                <strong>ملاحظات التحليل:</strong>
-                ${displayValue(resultData.notes)}
-            </p>
+<p><strong>عدد التكرارات:</strong> ${display(resultData.reps)}</p>
 
-        </div>
-    `;
+<p><strong>تمايل الجذع:</strong> ${display(sway,"°")}</p>
+
+<p><strong>جودة الأداء:</strong> ${display(resultData.quality)}</p>
+
+<p><strong>ملاحظات التحليل:</strong> ${display(resultData.notes)}</p>
+
+<p><strong>عدد الإطارات المحللة:</strong> ${display(resultData.analysisFrames)}</p>
+
+<p><strong>تاريخ التحليل:</strong> ${display(resultData.analysisDate)}</p>
+
+</div>
+`;
+
+}else{
+
+document.getElementById("movementResults").innerHTML=`
+<div class="section">
+<h2>📊 نتائج تحليل الحركة</h2>
+<p>لم يتم حفظ نتائج تحليل الحركة لهذه الحالة بعد.</p>
+</div>
+`;
+
 }
 
-
 // =====================================
-// 10. الانتقال إلى التقارير
+// 10. التقارير
 // =====================================
 
-function goReports() {
-    window.location.href = "reports.html";
+function goReports(){
+window.location.href="reports.html";
 }
 
 </script>
-
 </body>
 </html>
