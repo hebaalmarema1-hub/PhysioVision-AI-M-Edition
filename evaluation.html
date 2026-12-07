@@ -7,7 +7,6 @@
 <title>التقييم الشامل - PhysioVision AI</title>
 
 <style>
-
 body{
 margin:0;
 font-family:Arial,sans-serif;
@@ -15,16 +14,8 @@ background:linear-gradient(135deg,#0b1f3a,#1b6ca8);
 color:white;
 text-align:center;
 }
-
-.container{
-padding:40px 20px;
-}
-
-.logo{
-width:120px;
-border-radius:20px;
-}
-
+.container{padding:40px 20px}
+.logo{width:120px;border-radius:20px}
 .box{
 background:rgba(255,255,255,0.12);
 max-width:700px;
@@ -32,8 +23,7 @@ margin:30px auto;
 padding:30px;
 border-radius:20px;
 }
-
-input, textarea, select{
+input,textarea,select{
 width:90%;
 box-sizing:border-box;
 padding:12px;
@@ -42,11 +32,7 @@ border:none;
 border-radius:10px;
 font-size:15px;
 }
-
-textarea{
-height:90px;
-}
-
+textarea{height:90px}
 button{
 background:white;
 color:#1b6ca8;
@@ -57,50 +43,37 @@ font-size:18px;
 margin:10px;
 cursor:pointer;
 }
-
 .section{
 background:rgba(0,0,0,0.17);
 padding:18px;
 margin:20px 0;
 border-radius:15px;
 }
-
-.section h3{
-color:#bce7ff;
-}
-
-.section p{
+.section h3{color:#bce7ff}
+.section p,.note{
 font-size:14px;
 color:#e5f4ff;
+line-height:1.8;
 }
-
-.hidden{
-display:none;
-}
-
+.hidden{display:none}
 label{
 display:block;
 margin-top:12px;
 font-weight:bold;
 }
-
-.note{
-font-size:13px;
-color:#d7edff;
-line-height:1.8;
+button:disabled{
+opacity:.6;
+cursor:wait;
 }
-
 </style>
 </head>
 
 <body>
-
 <div class="container">
 
 <img src="IMG_0282.PNG" class="logo">
 
 <h1>📋 التقييم الشامل للحالة</h1>
-
 <p>PhysioVision AI – M² Edition</p>
 
 <div class="box">
@@ -117,59 +90,34 @@ line-height:1.8;
 </select>
 
 <label>اختبار التخصص</label>
-
 <select id="category" onchange="updateAssessmentModules()">
-
 <option value="">اختيار التخصص</option>
-
 <option>إصابات عظام</option>
 <option>الأمراض العصبية</option>
 <option>الإصابات الرياضية</option>
 <option>ما بعد العمليات</option>
 <option>تأهيل الأطفال</option>
 <option>تأهيل كبار السن</option>
-
-<option value="General Balance Assessment">
-تقييم التوازن العام - General Balance
-</option>
-
-<option value="Vestibular Rehabilitation">
-التأهيل الدهليزي - Vestibular Rehabilitation
-</option>
-
+<option value="General Balance Assessment">تقييم التوازن العام - General Balance</option>
+<option value="Vestibular Rehabilitation">التأهيل الدهليزي - Vestibular Rehabilitation</option>
 </select>
 
-
 <label>التشخيص</label>
-
 <select id="diagnosis" onchange="updateAssessmentModules()">
-
 <option value="">اختيار التشخيص</option>
-
 <option>خشونة الركبة</option>
 <option>إصابة أربطة</option>
 <option>آلام أسفل الظهر</option>
 <option>باركنسون</option>
 <option>السكتة الدماغية</option>
 <option>ما بعد الكسور</option>
-
-<option value="Balance Impairment">
-اضطراب التوازن - Balance Impairment
-</option>
-
-<option value="PPPD">
-الدوار الإدراكي الوضعي المستمر - PPPD
-</option>
-
+<option value="Balance Impairment">اضطراب التوازن - Balance Impairment</option>
+<option value="PPPD">الدوار الإدراكي الوضعي المستمر - PPPD</option>
 <option>اضطرابات دهليزية أخرى</option>
-
 </select>
 
-
 <h3>تقييم الألم</h3>
-
 <select id="pain">
-
 <option value="">درجة الألم (0 - 10)</option>
 <option value="0">0 - لا يوجد ألم</option>
 <option value="1">1</option>
@@ -182,14 +130,10 @@ line-height:1.8;
 <option value="8">8</option>
 <option value="9">9</option>
 <option value="10">10 - ألم شديد</option>
-
 </select>
 
-
 <h3>مدى الحركة ROM</h3>
-
 <select id="joint">
-
 <option value="">اختيار المفصل</option>
 <option>عام</option>
 <option>الكتف</option>
@@ -198,14 +142,10 @@ line-height:1.8;
 <option>الورك</option>
 <option>الركبة</option>
 <option>الكاحل</option>
-
 </select>
 
-
 <h3>قوة العضلات MMT</h3>
-
 <select id="muscleStrength">
-
 <option value="">درجة القوة 0 - 5</option>
 <option value="0">0/5 - لا يوجد انقباض</option>
 <option value="1">1/5 - انقباض بسيط</option>
@@ -213,191 +153,128 @@ line-height:1.8;
 <option value="3">3/5 - ضد الجاذبية</option>
 <option value="4">4/5 - ضد مقاومة متوسطة</option>
 <option value="5">5/5 - قوة طبيعية</option>
-
 </select>
 
-
 <h3>التوازن العام</h3>
-
 <select id="balance">
-
 <option value="">تقييم التوازن</option>
 <option>طبيعي</option>
 <option>ضعيف</option>
 <option>متوسط</option>
 <option>شديد الضعف</option>
-
 </select>
 
-
-<!-- GENERAL BALANCE ASSESSMENT -->
+<!-- التوازن العام -->
 
 <div id="generalBalanceSection" class="section hidden">
 
 <h2>⚖️ تقييم التوازن العام</h2>
-
-<p>
-General Balance Assessment
-</p>
+<p>General Balance Assessment</p>
 
 <p class="note">
-اختبارات التوازن متاحة للحالات العصبية والعضلية
-والحركية وغيرها حسب احتياج المريض.
+اختبارات التوازن متاحة للحالات العصبية والعضلية والحركية حسب احتياج المريض.
 </p>
 
 <h3>1. Single Leg Stance</h3>
 
-<label>مدة الوقوف على الرجل اليمنى (ثانية)</label>
-<input type="number" id="singleLegRight" min="0" step="0.1" placeholder="المدة بالثواني">
+<label>مدة الوقوف على الرجل اليمنى</label>
+<input type="number" id="singleLegRight" min="0" step="0.1">
 
-<label>مدة الوقوف على الرجل اليسرى (ثانية)</label>
-<input type="number" id="singleLegLeft" min="0" step="0.1" placeholder="المدة بالثواني">
-
+<label>مدة الوقوف على الرجل اليسرى</label>
+<input type="number" id="singleLegLeft" min="0" step="0.1">
 
 <h3>2. Romberg Test</h3>
 
 <label>العينان مفتوحتان</label>
-<input type="number" id="rombergOpen" min="0" step="0.1" placeholder="مدة الثبات بالثواني">
+<input type="number" id="rombergOpen" min="0" step="0.1">
 
 <label>العينان مغلقتان</label>
-<input type="number" id="rombergClosed" min="0" step="0.1" placeholder="مدة الثبات بالثواني">
-
+<input type="number" id="rombergClosed" min="0" step="0.1">
 
 <h3>3. Tandem Stance</h3>
+<label>مدة الوقوف المتتالي</label>
+<input type="number" id="tandemTime" min="0" step="0.1">
 
-<label>مدة الوقوف المتتالي (ثانية)</label>
-<input type="number" id="tandemTime" min="0" step="0.1" placeholder="المدة بالثواني">
-
-
-<h3>4. Timed Up and Go (TUG)</h3>
-
-<label>زمن الاختبار (ثانية)</label>
-<input type="number" id="tugTime" min="0" step="0.1" placeholder="الزمن بالثواني">
-
+<h3>4. Timed Up and Go</h3>
+<label>زمن الاختبار</label>
+<input type="number" id="tugTime" min="0" step="0.1">
 
 <h3>5. Sit to Stand</h3>
-
 <label>عدد مرات الجلوس والوقوف</label>
-<input type="number" id="sitToStandReps" min="0" placeholder="عدد التكرارات">
+<input type="number" id="sitToStandReps" min="0">
 
-<label>زمن الاختبار (ثانية)</label>
-<input type="number" id="sitToStandTime" min="0" step="0.1" placeholder="الزمن بالثواني">
-
+<label>زمن الاختبار</label>
+<input type="number" id="sitToStandTime" min="0" step="0.1">
 
 <h3>درجة التوازن</h3>
-
-<input type="number" id="balanceScore" min="0" max="10" step="0.1" placeholder="درجة التقييم من 0 إلى 10">
+<input type="number" id="balanceScore" min="0" max="10" step="0.1" placeholder="من 0 إلى 10">
 
 <p class="note">
-تُسجل نتائج الاختبارات كلٌّ على حدة،
-ولا تُدمج في درجة واحدة دون مقياس معتمد.
+تُسجل نتائج الاختبارات كل على حدة.
 </p>
 
 </div>
 
-
-<!-- PPPD ASSESSMENT -->
+<!-- PPPD -->
 
 <div id="pppdSection" class="section hidden">
 
 <h2>🧠 تقييم PPPD</h2>
+<p>Persistent Postural-Perceptual Dizziness</p>
 
-<p>
-Persistent Postural-Perceptual Dizziness
-</p>
-
-<p class="note">
-تقييم الدوار الإدراكي الوضعي المستمر
-باستخدام ظروف حسية وبصرية مختلفة.
-</p>
-
-
-<h3>1. تقييم الظروف البصرية</h3>
-
-<label>حالة العينين</label>
-
+<h3>حالة العينين</h3>
 <select id="pppdEyes">
 <option value="">اختيار الحالة</option>
 <option>مفتوحتان</option>
 <option>مغلقتان</option>
 </select>
 
-
-<h3>2. تقييم السطح</h3>
-
-<label>نوع السطح</label>
-
+<h3>نوع السطح</h3>
 <select id="pppdSurface">
 <option value="">اختيار السطح</option>
 <option>سطح ثابت</option>
 <option>سطح غير ثابت</option>
 </select>
 
-
-<h3>3. المؤثرات البصرية</h3>
-
-<label>حالة المؤثرات البصرية</label>
-
+<h3>المؤثرات البصرية</h3>
 <select id="pppdVisualMotion">
 <option value="">اختيار الحالة</option>
 <option>بدون مؤثرات بصرية متحركة</option>
 <option>مع مؤثرات بصرية متحركة</option>
 </select>
 
+<h3>استبيان DHI</h3>
+<label>الدرجة الكلية</label>
+<input type="number" id="dhiScore" min="0" max="100">
 
-<h3>4. استبيان DHI</h3>
-
-<label>الدرجة الكلية DHI</label>
-
-<input type="number" id="dhiScore" min="0" max="100" placeholder="الدرجة من 0 إلى 100">
-
-<p class="note">
-يُدخل مجموع الاستبيان المعتمد من 25 سؤالاً،
-وفق طريقة التصحيح الأصلية.
-</p>
-
-
-<h3>5. استبيان Niigata PPPD Questionnaire</h3>
-
-<label>الدرجة الكلية للاستبيان</label>
-
-<input type="number" id="niigataScore" min="0" step="1" placeholder="أدخل الدرجة المحسوبة">
-
-<p class="note">
-تُسجل الدرجة وفق نموذج الاستبيان وطريقة التصحيح المعتمدة.
-لا يتم افتراض مدى للدرجات دون تحديد نسخة النموذج.
-</p>
-
+<h3>Niigata PPPD Questionnaire</h3>
+<label>الدرجة الكلية</label>
+<input type="number" id="niigataScore" min="0">
 
 <h3>ملاحظات التقييم الدهليزي</h3>
-
-<textarea id="pppdNotes" placeholder="ملاحظات الأخصائي حول الدوار والحركة والظروف الحسية"></textarea>
+<textarea id="pppdNotes"></textarea>
 
 </div>
 
-
-<!-- SPECIALIST NOTES -->
-
 <h3>ملاحظات الأخصائي العامة</h3>
-
 <textarea id="notes" placeholder="اكتب ملاحظات الأخصائي هنا"></textarea>
 
+<p id="saveStatus" style="color:#bce7ff"></p>
 
-<button onclick="saveEvaluation()">
+<button type="button" id="saveButton" onclick="saveEvaluation()">
 حفظ التقييم
 </button>
 
-<button onclick="goBack()">
+<button type="button" onclick="goBack()">
 رجوع
 </button>
 
 </div>
 </div>
 
-
 <script>
 
-// قراءة بيانات المريض
+// بيانات المريض
 
 let patientData = {};
 
@@ -409,37 +286,30 @@ localStorage.getItem("patientData")
 patientData = {};
 }
 
-
-// إظهار اسم المريض
-
 document.getElementById("patientName").value =
-patientData.name || "";
+patientData.name || patientData.patientName || "";
 
 
-// إظهار وحدات التقييم حسب الاختيار
+// إظهار وحدات التقييم
 
 function updateAssessmentModules(){
 
-let category =
+const category =
 document.getElementById("category").value;
 
-let diagnosis =
+const diagnosis =
 document.getElementById("diagnosis").value;
 
-
-let generalBalance =
+const generalBalance =
 category === "General Balance Assessment" ||
 diagnosis === "Balance Impairment";
 
-
-let pppd =
+const pppd =
 category === "Vestibular Rehabilitation" ||
 diagnosis === "PPPD";
 
-
 document.getElementById("generalBalanceSection")
 .classList.toggle("hidden",!generalBalance);
-
 
 document.getElementById("pppdSection")
 .classList.toggle("hidden",!pppd);
@@ -447,129 +317,136 @@ document.getElementById("pppdSection")
 }
 
 
-// حفظ البيانات
+// قراءة قيمة الحقول
+
+function getValue(id){
+
+const element = document.getElementById(id);
+
+return element ? element.value : "";
+
+}
+
+
+// حفظ التقييم
 
 function saveEvaluation(){
 
-let patientName =
-document.getElementById("patientName").value.trim();
+const button = document.getElementById("saveButton");
+const status = document.getElementById("saveStatus");
 
+try{
+
+const patientName = getValue("patientName").trim();
 
 if(!patientName){
 alert("يرجى إدخال اسم المريض");
 return;
 }
 
+if(!getValue("category")){
+alert("يرجى اختيار التخصص");
+return;
+}
 
-let category =
-document.getElementById("category").value;
+if(!getValue("diagnosis")){
+alert("يرجى اختيار التشخيص");
+return;
+}
 
+button.disabled = true;
+button.textContent = "جاري حفظ التقييم...";
+status.textContent = "جاري حفظ البيانات والانتقال...";
 
-let diagnosis =
-document.getElementById("diagnosis").value;
+const evaluationData = {
 
+patientName:patientName,
 
-// بيانات التقييم القديمة
+ageGroup:getValue("ageGroup"),
 
-let evaluationData = {
+category:getValue("category"),
 
-patientName: patientName,
+diagnosis:getValue("diagnosis"),
 
-ageGroup:
-document.getElementById("ageGroup").value,
+pain:getValue("pain"),
 
-category: category,
+joint:getValue("joint"),
 
-diagnosis: diagnosis,
+muscleStrength:getValue("muscleStrength"),
 
-pain:
-document.getElementById("pain").value,
+balance:getValue("balance"),
 
-joint:
-document.getElementById("joint").value,
+notes:getValue("notes"),
 
-muscleStrength:
-document.getElementById("muscleStrength").value,
+balanceAssessment:{
 
-balance:
-document.getElementById("balance").value,
+singleLegRight:getValue("singleLegRight"),
+singleLegLeft:getValue("singleLegLeft"),
 
-notes:
-document.getElementById("notes").value,
+rombergOpen:getValue("rombergOpen"),
+rombergClosed:getValue("rombergClosed"),
 
+tandemTime:getValue("tandemTime"),
+tugTime:getValue("tugTime"),
 
-// بيانات وحدة التوازن العامة
+sitToStandReps:getValue("sitToStandReps"),
+sitToStandTime:getValue("sitToStandTime"),
 
-balanceAssessment: {
-
-singleLegRight:
-document.getElementById("singleLegRight").value,
-
-singleLegLeft:
-document.getElementById("singleLegLeft").value,
-
-rombergOpen:
-document.getElementById("rombergOpen").value,
-
-rombergClosed:
-document.getElementById("rombergClosed").value,
-
-tandemTime:
-document.getElementById("tandemTime").value,
-
-tugTime:
-document.getElementById("tugTime").value,
-
-sitToStandReps:
-document.getElementById("sitToStandReps").value,
-
-sitToStandTime:
-document.getElementById("sitToStandTime").value,
-
-balanceScore:
-document.getElementById("balanceScore").value
+balanceScore:getValue("balanceScore")
 
 },
 
+pppdAssessment:{
 
-// بيانات وحدة PPPD
+eyes:getValue("pppdEyes"),
+surface:getValue("pppdSurface"),
+visualMotion:getValue("pppdVisualMotion"),
 
-pppdAssessment: {
+dhiScore:getValue("dhiScore"),
+niigataScore:getValue("niigataScore"),
 
-eyes:
-document.getElementById("pppdEyes").value,
-
-surface:
-document.getElementById("pppdSurface").value,
-
-visualMotion:
-document.getElementById("pppdVisualMotion").value,
-
-dhiScore:
-document.getElementById("dhiScore").value,
-
-niigataScore:
-document.getElementById("niigataScore").value,
-
-notes:
-document.getElementById("pppdNotes").value
+notes:getValue("pppdNotes")
 
 }
 
 };
 
-
-// حفظ بنفس المفتاح القديم
+// حفظ البيانات
 
 localStorage.setItem(
 "evaluationData",
 JSON.stringify(evaluationData)
 );
 
+// التأكد من نجاح الحفظ
 
-// الانتقال إلى اختبار الحركة
+const savedData = JSON.parse(
+localStorage.getItem("evaluationData")
+);
 
-window.location.href="movement.html";
+if(!savedData || savedData.patientName !== patientName){
+throw new Error("لم يتم حفظ بيانات التقييم بشكل صحيح");
+}
+
+// الانتقال
+
+window.location.assign(
+new URL("movement.html",window.location.href).href
+);
+
+}catch(error){
+
+console.error("Evaluation Save Error:",error);
+
+status.textContent =
+"حدث خطأ: "+error.message;
+
+button.disabled = false;
+button.textContent = "حفظ التقييم";
+
+alert("تعذر حفظ التقييم أو الانتقال. راجعي رسالة الخطأ.");
+
+}
 
 }
 
@@ -581,6 +458,8 @@ function goBack(){
 window.location.href="dashboard.html";
 
 }
+
+updateAssessmentModules();
 
 </script>
 
