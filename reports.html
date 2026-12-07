@@ -2,308 +2,407 @@
 <html lang="ar" dir="rtl">
 
 <head>
-
 <meta charset="UTF-8">
-
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>التقارير - PhysioVision AI</title>
 
 <style>
-
-body{
-font-family:Arial;
-background:linear-gradient(135deg,#0b1f3a,#1b6ca8);
-color:white;
-text-align:center;
-padding:30px;
+* {
+    box-sizing: border-box;
 }
 
-.card{
-background:#ffffff22;
-padding:25px;
-border-radius:20px;
-max-width:800px;
-margin:20px auto;
-text-align:right;
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg,#0b1f3a,#1b6ca8);
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin: 0;
 }
 
-h1{
-font-size:35px;
+h1 {
+    font-size: 30px;
 }
 
-h2{
-border-bottom:1px solid white;
-padding-bottom:10px;
+.card {
+    background: #ffffff22;
+    padding: 22px;
+    border-radius: 20px;
+    max-width: 850px;
+    margin: 20px auto;
+    text-align: right;
+    overflow-wrap: anywhere;
 }
 
-p{
-font-size:18px;
-line-height:2;
+h2 {
+    border-bottom: 1px solid white;
+    padding-bottom: 10px;
 }
 
-button{
-padding:12px 25px;
-border:none;
-border-radius:10px;
-background:#00c853;
-color:white;
-font-size:18px;
-cursor:pointer;
-margin:10px;
+p {
+    font-size: 17px;
+    line-height: 2;
+    margin: 8px 0;
 }
 
-.info{
-background:rgba(255,255,255,0.08);
-padding:15px;
-border-radius:12px;
-margin:10px 0;
+.info {
+    background: rgba(255,255,255,0.08);
+    padding: 15px;
+    border-radius: 12px;
+    margin: 10px 0;
 }
 
-.plan{
-line-height:2.2;
-font-size:18px;
+.plan {
+    line-height: 2.2;
+    font-size: 17px;
+    white-space: pre-wrap;
 }
 
+button {
+    padding: 12px 22px;
+    border: none;
+    border-radius: 10px;
+    background: #00c853;
+    color: white;
+    font-size: 17px;
+    cursor: pointer;
+    margin: 10px;
+}
+
+button:hover {
+    opacity: 0.9;
+}
+
+.secondary {
+    background: #174a75;
+}
+
+@media print {
+    body {
+        background: white;
+        color: black;
+        padding: 0;
+    }
+
+    .card {
+        background: white;
+        color: black;
+        border: 1px solid #aaa;
+        break-inside: avoid;
+    }
+
+    h2 {
+        border-bottom: 1px solid #555;
+    }
+
+    button {
+        display: none;
+    }
+}
 </style>
-
 </head>
-
 
 <body>
 
-
 <h1>📊 تقرير الحالة - PhysioVision AI</h1>
 
-
-<!-- بيانات المريض -->
+<div class="card">
+    <h2>👤 ملف المريض</h2>
+    <p>الاسم الكامل: <span id="name">--</span></p>
+    <p>العمر: <span id="age">--</span></p>
+    <p>الجنس: <span id="gender">--</span></p>
+    <p>رقم الملف: <span id="fileNumber">--</span></p>
+    <p>رقم الهاتف: <span id="phone">--</span></p>
+</div>
 
 <div class="card">
-
-<h2>👤 ملف المريض</h2>
-
-<p>الاسم الكامل: <span id="name">--</span></p>
-
-<p>العمر: <span id="age">--</span></p>
-
-<p>الجنس: <span id="gender">--</span></p>
-
-<p>رقم الملف: <span id="fileNumber">--</span></p>
-
-<p>رقم الهاتف: <span id="phone">--</span></p>
-
+    <h2>🏥 التاريخ الطبي</h2>
+    <p>التاريخ المرضي: <span id="medicalHistory">--</span></p>
+    <p>الأمراض المزمنة: <span id="chronicDiseases">--</span></p>
+    <p>العمليات السابقة: <span id="previousOperations">--</span></p>
+    <p>الأدوية: <span id="medications">--</span></p>
+    <p>الحساسية: <span id="allergies">--</span></p>
 </div>
-
-
-<!-- التاريخ الطبي -->
 
 <div class="card">
-
-<h2>🏥 التاريخ الطبي</h2>
-
-<p>التاريخ المرضي: <span id="medicalHistory">--</span></p>
-
-<p>الأمراض المزمنة: <span id="chronicDiseases">--</span></p>
-
-<p>العمليات السابقة: <span id="previousOperations">--</span></p>
-
-<p>الأدوية: <span id="medications">--</span></p>
-
-<p>الحساسية: <span id="allergies">--</span></p>
-
+    <h2>📋 التقييم الشامل</h2>
+    <p>الفئة العمرية: <span id="ageGroup">--</span></p>
+    <p>التخصص: <span id="category">--</span></p>
+    <p>التشخيص: <span id="diagnosis">--</span></p>
+    <p>درجة الألم: <span id="pain">--</span></p>
+    <p>المفصل: <span id="joint">--</span></p>
+    <p>قوة العضلة MMT: <span id="strength">--</span></p>
+    <p>التوازن: <span id="balance">--</span></p>
+    <p>ملاحظات الأخصائي: <span id="evaluationNotes">--</span></p>
 </div>
-
-
-<!-- التقييم الشامل -->
 
 <div class="card">
-
-<h2>📋 التقييم الشامل</h2>
-
-<p>الفئة العمرية: <span id="ageGroup">--</span></p>
-
-<p>التخصص: <span id="category">--</span></p>
-
-<p>التشخيص: <span id="diagnosis">--</span></p>
-
-<p>درجة الألم: <span id="pain">--</span></p>
-
-<p>المفصل: <span id="joint">--</span></p>
-
-<p>قوة العضلة MMT: <span id="strength">--</span></p>
-
-<p>التوازن: <span id="balance">--</span></p>
-
-<p>ملاحظات الأخصائي: <span id="evaluationNotes">--</span></p>
-
+    <h2>🤖 تحليل الحركة</h2>
+    <p>مدى الحركة ROM: <span id="rom">--</span></p>
+    <p>عدد التكرارات: <span id="reps">--</span></p>
+    <p>جودة الأداء: <span id="quality">--</span></p>
+    <p>ملاحظات الذكاء الاصطناعي: <span id="aiNotes">--</span></p>
 </div>
-
-
-<!-- تحليل الحركة -->
 
 <div class="card">
-
-<h2>🤖 تحليل الحركة</h2>
-
-<p>مدى الحركة ROM: <span id="rom">--</span></p>
-
-<p>عدد التكرارات: <span id="reps">--</span></p>
-
-<p>جودة الأداء: <span id="quality">--</span></p>
-
-<p>ملاحظات الذكاء الاصطناعي: <span id="notes">--</span></p>
-
+    <h2>🏃 البرنامج التأهيلي المقترح</h2>
+    <div id="plan" class="plan">لا توجد خطة محفوظة</div>
 </div>
 
+<button onclick="window.print()">🖨️ طباعة التقرير</button>
 
-<!-- البرنامج التأهيلي -->
-
-<div class="card">
-
-<h2>🏃 البرنامج التأهيلي المقترح</h2>
-
-<div id="plan" class="plan">
-
-لا توجد خطة محفوظة
-
-</div>
-
-</div>
-
-
-<br>
-
-
-<button onclick="window.print()">
-🖨️ طباعة التقرير
+<button class="secondary" onclick="window.location.href='dashboard.html'">
+    🏠 العودة للوحة الرئيسية
 </button>
-
-
-<button onclick="window.location.href='dashboard.html'">
-🏠 العودة للوحة الرئيسية
-</button>
-
-
 
 <script>
 
+// قراءة البيانات من التخزين
+function readStorage(key) {
+    try {
+        const value = localStorage.getItem(key);
+        return value ? JSON.parse(value) : {};
+    } catch (error) {
+        console.error("خطأ في قراءة:", key, error);
+        return {};
+    }
+}
 
-let saved =
-localStorage.getItem("resultData");
+const patientData = readStorage("patientData");
+const evaluationData = readStorage("evaluationData");
+const resultData = readStorage("resultData");
 
+// إرجاع أول قيمة موجودة وغير فارغة
+function getValue(sources, keys) {
+    for (const source of sources) {
+        if (!source || typeof source !== "object") continue;
 
-if(saved){
+        for (const key of keys) {
+            const value = source[key];
 
-let data =
-JSON.parse(saved);
+            if (
+                value !== undefined &&
+                value !== null &&
+                value !== ""
+            ) {
+                return value;
+            }
+        }
+    }
 
+    return "--";
+}
 
-// =====================
+// عرض النص بأمان
+function show(id, value) {
+    const element = document.getElementById(id);
+
+    if (!element) return;
+
+    if (Array.isArray(value)) {
+        value = value.join("، ");
+    }
+
+    if (typeof value === "object" && value !== null) {
+        value = JSON.stringify(value, null, 2);
+    }
+
+    element.textContent = value ?? "--";
+}
+
+// مصادر البيانات حسب القسم
+const patientSources = [
+    patientData,
+    evaluationData,
+    resultData
+];
+
+const evaluationSources = [
+    evaluationData,
+    patientData,
+    resultData
+];
+
+const movementSources = [
+    resultData
+];
+
+// =============================
 // بيانات المريض
-// =====================
+// =============================
 
-document.getElementById("name").innerHTML =
-data.name || "--";
+show("name", getValue(patientSources, [
+    "name",
+    "fullName",
+    "patientName"
+]));
 
-document.getElementById("age").innerHTML =
-data.age || "--";
+show("age", getValue(patientSources, [
+    "age",
+    "patientAge"
+]));
 
-document.getElementById("gender").innerHTML =
-data.gender || "--";
+show("gender", getValue(patientSources, [
+    "gender",
+    "sex"
+]));
 
-document.getElementById("fileNumber").innerHTML =
-data.fileNumber || "--";
+show("fileNumber", getValue(patientSources, [
+    "fileNumber",
+    "fileNo",
+    "patientId"
+]));
 
-document.getElementById("phone").innerHTML =
-data.phone || "--";
+show("phone", getValue(patientSources, [
+    "phone",
+    "phoneNumber",
+    "mobile"
+]));
 
-
-// =====================
+// =============================
 // التاريخ الطبي
-// =====================
+// =============================
 
-document.getElementById("medicalHistory").innerHTML =
-data.medicalHistory || "--";
+show("medicalHistory", getValue(patientSources, [
+    "medicalHistory",
+    "history",
+    "medicalCondition"
+]));
 
-document.getElementById("chronicDiseases").innerHTML =
-data.chronicDiseases || "--";
+show("chronicDiseases", getValue(patientSources, [
+    "chronicDiseases",
+    "chronicDisease"
+]));
 
-document.getElementById("previousOperations").innerHTML =
-data.previousOperations || "--";
+show("previousOperations", getValue(patientSources, [
+    "previousOperations",
+    "operations",
+    "surgeries"
+]));
 
-document.getElementById("medications").innerHTML =
-data.medications || "--";
+show("medications", getValue(patientSources, [
+    "medications",
+    "medication",
+    "drugs"
+]));
 
-document.getElementById("allergies").innerHTML =
-data.allergies || "--";
+show("allergies", getValue(patientSources, [
+    "allergies",
+    "allergy"
+]));
 
-
-// =====================
+// =============================
 // التقييم الشامل
-// =====================
+// =============================
 
-document.getElementById("ageGroup").innerHTML =
-data.ageGroup || "--";
+show("ageGroup", getValue(evaluationSources, [
+    "ageGroup"
+]));
 
-document.getElementById("category").innerHTML =
-data.category || "--";
+show("category", getValue(evaluationSources, [
+    "category",
+    "specialty"
+]));
 
-document.getElementById("diagnosis").innerHTML =
-data.diagnosis || "--";
+show("diagnosis", getValue(evaluationSources, [
+    "diagnosis",
+    "medicalDiagnosis"
+]));
 
-document.getElementById("pain").innerHTML =
-data.pain || "--";
+show("pain", getValue(evaluationSources, [
+    "pain",
+    "painLevel",
+    "painScore"
+]));
 
-document.getElementById("joint").innerHTML =
-data.joint || "--";
+show("joint", getValue(evaluationSources, [
+    "joint",
+    "affectedJoint"
+]));
 
-document.getElementById("strength").innerHTML =
-data.muscleStrength || "--";
+show("strength", getValue(evaluationSources, [
+    "muscleStrength",
+    "strength",
+    "mmt"
+]));
 
-document.getElementById("balance").innerHTML =
-data.balance || "--";
+show("balance", getValue(evaluationSources, [
+    "balance",
+    "balanceAssessment"
+]));
 
-document.getElementById("evaluationNotes").innerHTML =
-data.notes || "--";
+show("evaluationNotes", getValue(evaluationSources, [
+    "evaluationNotes",
+    "notes",
+    "assessmentNotes"
+]));
 
-
-// =====================
+// =============================
 // تحليل الحركة
-// =====================
+// =============================
 
-document.getElementById("rom").innerHTML =
-data.rom || "--";
+show("rom", getValue(movementSources, [
+    "rom",
+    "rangeOfMotion",
+    "maxAngle"
+]));
 
-document.getElementById("reps").innerHTML =
-data.reps || "--";
+show("reps", getValue(movementSources, [
+    "reps",
+    "repetitions",
+    "count"
+]));
 
-document.getElementById("quality").innerHTML =
-data.quality || "--";
+show("quality", getValue(movementSources, [
+    "quality",
+    "movementQuality",
+    "performanceQuality"
+]));
 
-document.getElementById("notes").innerHTML =
-data.notes || "--";
+show("aiNotes", getValue(movementSources, [
+    "aiNotes",
+    "analysisNotes",
+    "notes"
+]));
 
-
-// =====================
+// =============================
 // البرنامج التأهيلي
-// =====================
+// =============================
 
-document.getElementById("plan").innerHTML =
-data.plan || "لا توجد خطة محفوظة";
+const planValue = getValue([
+    resultData,
+    evaluationData
+], [
+    "plan",
+    "rehabPlan",
+    "program",
+    "rehabilitationProgram"
+]);
 
+const planElement = document.getElementById("plan");
+
+if (planValue !== "--") {
+    planElement.textContent = planValue;
+} else {
+    planElement.textContent =
+        "لا توجد خطة تأهيلية محفوظة لهذه الحالة.";
 }
 
+// =============================
+// تنبيه عند عدم وجود أي بيانات
+// =============================
 
-else{
+const hasData =
+    Object.keys(patientData).length > 0 ||
+    Object.keys(evaluationData).length > 0 ||
+    Object.keys(resultData).length > 0;
 
-document.body.innerHTML +=
-
-"<h2>لا توجد بيانات محفوظة</h2>";
-
+if (!hasData) {
+    document.getElementById("plan").textContent =
+        "لا توجد بيانات محفوظة. يرجى الرجوع إلى ملف المريض وإجراء التقييم والتحليل.";
 }
-
 
 </script>
 
-
 </body>
-
 </html>
